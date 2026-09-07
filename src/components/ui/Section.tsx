@@ -57,15 +57,16 @@ interface SectionHeaderProps {
 
 export function SectionHeader({ eyebrow, title, intro }: SectionHeaderProps) {
   return (
-    <Reveal className="mb-11">
-      <p className="text-[13px] font-semibold uppercase tracking-[0.1em] text-accent-primary">
+    <Reveal className="mb-14">
+      <p className="flex items-center gap-3 text-[12.5px] font-bold uppercase tracking-[0.14em] text-accent-primary">
+        <span aria-hidden="true" className="h-px w-8 bg-accent-primary/50" />
         {eyebrow}
       </p>
-      <h2 className="mt-2.5 max-w-3xl text-[28px] font-bold leading-tight md:text-[36px]">
+      <h2 className="mt-3.5 max-w-3xl text-[30px] font-bold leading-[1.12] tracking-[-0.025em] md:text-[40px]">
         {title}
       </h2>
       {intro && (
-        <p className="mt-3.5 max-w-2xl text-[16.5px] leading-7 text-text-secondary">
+        <p className="mt-4 max-w-2xl text-[16.5px] leading-7 text-text-secondary">
           {intro}
         </p>
       )}
