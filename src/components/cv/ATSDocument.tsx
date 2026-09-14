@@ -102,6 +102,12 @@ const styles = StyleSheet.create({
     lineHeight: 1.5,
     marginBottom: 2,
   },
+  toolsLine: {
+    fontSize: 8.5,
+    lineHeight: 1.35,
+    marginTop: 0.5,
+    marginBottom: 2.5,
+  },
   bold: {
     fontFamily: 'Helvetica-Bold',
     color: ink,
@@ -123,6 +129,7 @@ export const ATSDocument: React.FC<ATSDocumentProps> = ({ data, language }) => {
       openSource: 'Open Source',
       languages: 'Languages',
       spoken: ['English — Professional', 'Spanish — Native'],
+      tools: 'Tools:',
     },
     es: {
       summary: 'Resumen',
@@ -132,6 +139,7 @@ export const ATSDocument: React.FC<ATSDocumentProps> = ({ data, language }) => {
       openSource: 'Open Source',
       languages: 'Idiomas',
       spoken: ['Inglés — Profesional', 'Español — Nativo'],
+      tools: 'Herramientas:',
     },
   }[language];
 
@@ -183,6 +191,12 @@ export const ATSDocument: React.FC<ATSDocumentProps> = ({ data, language }) => {
                 </Text>
                 <Text style={styles.rolePeriod}>{role.period}</Text>
               </View>
+              {role.tools.length > 0 ? (
+                <Text style={styles.toolsLine}>
+                  <Text style={styles.bold}>{labels.tools} </Text>
+                  {role.tools.join(', ')}
+                </Text>
+              ) : null}
               {role.description.slice(0, 1).map((item, index) => (
                 <View key={index} style={styles.bulletRow}>
                   <Text style={styles.bulletMark}>•</Text>

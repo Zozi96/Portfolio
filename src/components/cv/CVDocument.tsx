@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
     textAlign: 'left',
   },
   roleBlock: {
-    marginBottom: 10,
+    marginBottom: 8,
   },
   roleHeader: {
     flexDirection: 'row',
@@ -117,7 +117,13 @@ const styles = StyleSheet.create({
     fontSize: 9,
     fontFamily: 'Helvetica-Bold',
     color: colors.accent,
-    marginBottom: 3,
+    marginBottom: 2,
+  },
+  roleTools: {
+    fontSize: 7.5,
+    color: colors.muted,
+    marginBottom: 2,
+    lineHeight: 1.25,
   },
   bulletRow: {
     flexDirection: 'row',
@@ -191,6 +197,7 @@ export const CVDocument: React.FC<CVDocumentProps> = ({ data, language }) => {
       education: 'Education',
       languages: 'Languages',
       spoken: ['English — Professional', 'Spanish — Native'],
+      tools: 'Tools:',
     },
     es: {
       summary: 'Resumen',
@@ -200,6 +207,7 @@ export const CVDocument: React.FC<CVDocumentProps> = ({ data, language }) => {
       education: 'Educación',
       languages: 'Idiomas',
       spoken: ['Inglés — Profesional', 'Español — Nativo'],
+      tools: 'Herramientas:',
     },
   }[language];
 
@@ -243,21 +251,20 @@ export const CVDocument: React.FC<CVDocumentProps> = ({ data, language }) => {
               <SectionTitle>{labels.experience}</SectionTitle>
               {data.experience.roles.map((role) => (
                 <View key={`${role.title}-${role.company}`} style={styles.roleBlock}>
-                  {/* Keep the role header glued to at least its first bullet. */}
+                  {/* Keep title, company, and tools together; bullets may wrap. */}
                   <View wrap={false}>
                     <View style={styles.roleHeader}>
                       <Text style={styles.roleTitle}>{role.title}</Text>
                       <Text style={styles.rolePeriod}>{role.period}</Text>
                     </View>
                     <Text style={styles.roleCompany}>{role.company}</Text>
-                    {role.description.slice(0, 1).map((item, index) => (
-                      <View key={index} style={styles.bulletRow}>
-                        <Text style={styles.bulletMark}>—</Text>
-                        <Text style={styles.bulletText}>{item}</Text>
-                      </View>
-                    ))}
+                    {role.tools.length > 0 ? (
+                      <Text style={styles.roleTools}>
+                        {labels.tools} {role.tools.join(' · ')}
+                      </Text>
+                    ) : null}
                   </View>
-                  {role.description.slice(1).map((item, index) => (
+                  {role.description.map((item, index) => (
                     <View key={index} style={styles.bulletRow}>
                       <Text style={styles.bulletMark}>—</Text>
                       <Text style={styles.bulletText}>{item}</Text>

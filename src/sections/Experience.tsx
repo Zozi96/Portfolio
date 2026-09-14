@@ -13,6 +13,17 @@ export function Experience() {
     index++;
   }
 
+  const getRoleTools = (roleIndex: number) => {
+    const toolItems: string[] = [];
+    for (let i = 0; i < 24; i++) {
+      const key = `experience.roles.${roleIndex}.tools.${i}`;
+      const tool = t(key);
+      if (!tool || tool === key) break;
+      toolItems.push(tool);
+    }
+    return toolItems;
+  };
+
   return (
     <Section id="experience">
       <SectionHeader
@@ -29,6 +40,7 @@ export function Experience() {
         />
         {roles.map((roleIndex) => {
           const current = roleIndex === 0;
+          const tools = getRoleTools(roleIndex);
           return (
             <Reveal key={roleIndex}>
               <div className="relative grid gap-1.5 py-7 pl-8 md:grid-cols-[180px_1fr] md:gap-6 md:pl-0">
@@ -48,9 +60,14 @@ export function Experience() {
                   <h3 className="text-lg font-semibold tracking-[-0.01em]">
                     {t(`experience.roles.${roleIndex}.title`)}
                   </h3>
-                  <p className="mb-2 text-[15px] font-semibold text-accent-primary">
+                  <p className="mb-1 text-[15px] font-semibold text-accent-primary">
                     {t(`experience.roles.${roleIndex}.company`)}
                   </p>
+                  {tools.length > 0 ? (
+                    <p className="mb-2 text-[13px] leading-5 text-text-muted">
+                      {tools.join(" · ")}
+                    </p>
+                  ) : null}
                   <ul className="space-y-1.5">
                     {[0, 1, 2, 3].map((descIndex) => {
                       const desc = t(`experience.roles.${roleIndex}.description.${descIndex}`);
