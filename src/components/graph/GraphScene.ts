@@ -5,6 +5,10 @@ const FULL_CIRCLE = Math.PI * 2;
 const FACE_SECONDS = 1.7;
 const PULSES = 18;
 const HIT_RADIUS = 14;
+/** The header floats over the top of the canvas (4.5rem in site.css). */
+const HEADER = 72;
+/** How far the cloud reaches past its radius: outliers, perspective and dot size. */
+const CLOUD_REACH = 1.15;
 
 const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 const smooth = (value: number) => value * value * (3 - 2 * value);
@@ -156,19 +160,21 @@ export class GraphScene {
     // Phones leave less than half the screen to the drawing; tablets, more.
     const share = w < 600 ? 0.44 : 0.54;
     const boxWidth = small ? w - 24 : Math.min(w * 0.47, 860);
-    const boxHeight = small ? h * share : h * 0.84;
+    // The strip between the header and the text; module names hang below it.
+    const strip = Math.max(0, h * (share + 0.015) - HEADER);
+    const boxHeight = small ? Math.max(0, strip - 24) : h * 0.84;
     const scale = Math.min(
       boxWidth / (extent.right - extent.left),
       boxHeight / (extent.bottom - extent.top),
     );
     const clusterX = small ? w / 2 : w * 0.735;
-    const clusterY = small ? h * (share / 2 + 0.03) : h / 2;
+    const clusterY = small ? HEADER + strip / 2 : h / 2;
     const faceSize = small ? Math.min(w * 0.88, h * (share - 0.07)) : Math.min(w * 0.5, h * 0.96);
 
     return {
       small,
       cloud: small
-        ? { x: w / 2, y: clusterY, r: Math.min(w * 0.4, (h * share) / 2) }
+        ? { x: w / 2, y: clusterY, r: Math.min(w * 0.42, strip / 2 / CLOUD_REACH) }
         : { x: w * 0.735, y: h * 0.49, r: Math.min(w * 0.25, h * 0.43) },
       cluster: {
         x: clusterX - ((extent.left + extent.right) / 2) * scale,
