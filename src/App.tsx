@@ -78,8 +78,8 @@ function AppContent() {
     twitterDescription: t("seo.ogDescription"),
     canonical:
       locale === "es"
-        ? "https://portfolio.zozbit.com/?lang=es"
-        : "https://portfolio.zozbit.com/",
+        ? "https://zozi.dev/?lang=es"
+        : "https://zozi.dev/",
   });
 
   const preloadProjects = useCallback(() => import("./sections/Projects"), []);

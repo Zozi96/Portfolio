@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio.zozbit.com/sitemap.xml
+Sitemap: https://zozi.dev/sitemap.xml
