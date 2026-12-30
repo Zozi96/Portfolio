@@ -1000,10 +1000,6 @@ h2 {
 }
 
 /* ── Contact ────────────────────────────────────────────────── */
-.contact-band {
-  padding-bottom: 0;
-}
-
 .contact {
   display: grid;
   gap: 2.5rem clamp(3rem, 6vw, 6rem);
@@ -1013,7 +1009,7 @@ h2 {
   }
 
   @media (min-width: 64rem) {
-    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
 }
 
@@ -1021,25 +1017,6 @@ h2 {
   display: grid;
   align-content: start;
   gap: 1.5rem;
-
-  @media (min-width: 64rem) {
-    grid-area: 1 / 2 / 3 / 3;
-    padding-bottom: clamp(4.5rem, 9vw, 8.5rem);
-  }
-}
-
-/* The shoulders end where the footer begins. */
-.portrait {
-  align-self: end;
-  width: min(100%, 30rem);
-  aspect-ratio: 1;
-  touch-action: pan-y;
-
-  @media (max-width: 63.99rem) {
-    order: 1;
-    width: min(100%, 24rem);
-    margin-inline: auto;
-  }
 }
 
 /* ── Footer ─────────────────────────────────────────────────── */

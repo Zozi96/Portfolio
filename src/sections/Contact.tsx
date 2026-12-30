@@ -1,7 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { Mail } from "lucide-react";
 import { z } from "zod";
-import { Portrait } from "../components/graph/Portrait";
 import { useLanguage } from "../context/LanguageContext";
 import { useMediaQuery } from "../hooks/useMediaQuery";
 import { gmailUrl, mailtoUrl } from "../lib/contactEmail";
@@ -106,8 +105,6 @@ export default function Contact() {
           {t("hero.card.locationValue")}
         </p>
       </div>
-
-      <Portrait label={t("hero.faceLabel")} />
 
       <form onSubmit={handleSubmit} noValidate className="contact-form" aria-labelledby="contact-title">
         <fieldset className="field" aria-describedby={errors.type ? "contact-type-error" : undefined}>

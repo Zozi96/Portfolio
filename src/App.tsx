@@ -86,7 +86,7 @@ function AppContent() {
         <Projects />
         <Experience />
         {/* The section exists before its chunk does, so #contact always resolves. */}
-        <section id="contact" ref={contactRef} className="band night contact-band">
+        <section id="contact" ref={contactRef} className="band night">
           <Suspense fallback={<div className="min-h-[44rem]" />}>
             <Contact />
           </Suspense>
