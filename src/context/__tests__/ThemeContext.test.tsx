@@ -26,9 +26,9 @@ describe('ThemeContext', () => {
     document.documentElement.classList.remove('dark');
   });
 
-  it('should provide default light theme', () => {
+  it('should provide default dark theme', () => {
     render(<TestComponent />, { wrapper });
-    expect(screen.getByTestId('theme')).toHaveTextContent('light');
+    expect(screen.getByTestId('theme')).toHaveTextContent('dark');
   });
 
   it('should toggle theme', () => {
@@ -36,12 +36,12 @@ describe('ThemeContext', () => {
     const toggleBtn = screen.getByTestId('toggle');
 
     fireEvent.click(toggleBtn);
-    expect(screen.getByTestId('theme')).toHaveTextContent('dark');
-    expect(document.documentElement.classList.contains('dark')).toBe(true);
-
-    fireEvent.click(toggleBtn);
     expect(screen.getByTestId('theme')).toHaveTextContent('light');
     expect(document.documentElement.classList.contains('dark')).toBe(false);
+
+    fireEvent.click(toggleBtn);
+    expect(screen.getByTestId('theme')).toHaveTextContent('dark');
+    expect(document.documentElement.classList.contains('dark')).toBe(true);
   });
 
   it('should set theme directly', () => {

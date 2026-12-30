@@ -1,209 +1,138 @@
 @import "tailwindcss";
+@import "./styles/site.css" layer(components);
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Self-hosted fonts (latin subsets) — replaces Google Fonts CDN links.
-   Both families are variable fonts, so Google serves the same underlying
-   woff2 file for every static weight in range: one @font-face per family
-   with a weight range covers every weight the app actually uses. */
+/* Self-hosted variable fonts (latin subsets, SIL OFL). Red Hat was drawn for an
+   open source company; Display carries the headings, Text everything else. */
 @font-face {
-  font-family: "Instrument Sans";
+  font-family: "Red Hat Display";
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 300 900;
   font-display: swap;
-  src: url("/fonts/instrument-sans-400.woff2") format("woff2");
+  src: url("/fonts/red-hat-display.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: "Schibsted Grotesk";
+  font-family: "Red Hat Text";
   font-style: normal;
-  font-weight: 500 700;
+  font-weight: 300 700;
   font-display: swap;
-  src: url("/fonts/schibsted-grotesk-700.woff2") format("woff2");
+  src: url("/fonts/red-hat-text.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
     U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@theme inline {
-  --color-background: var(--color-background);
-  --color-surface: var(--color-surface);
-  --color-surface-raised: var(--color-surface-raised);
-  --color-text-primary: var(--color-text-primary);
-  --color-text-secondary: var(--color-text-secondary);
-  --color-text-muted: var(--color-text-muted);
-  --color-accent-primary: var(--color-accent-primary);
-  --color-accent-hover: var(--color-accent-hover);
-  --color-accent-soft: var(--color-accent-soft);
-  --color-success: var(--color-success);
-  --color-border: var(--color-border);
-  --color-border-strong: var(--color-border-strong);
-  --shadow-card: var(--shadow-card);
-  --shadow-raised: var(--shadow-raised);
-  --color-glow: var(--color-glow);
-  --color-ambient: var(--color-ambient);
 }
 
 @theme {
-  --radius-card: 14px;
-  --font-heading: "Schibsted Grotesk", system-ui, sans-serif;
-  --font-body: "Instrument Sans", system-ui, sans-serif;
+  --font-heading: "Red Hat Display", "Avenir Next", system-ui, sans-serif;
+  --font-body: "Red Hat Text", system-ui, sans-serif;
+  --font-code: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
+/* Light theme. Only the middle of the page uses it: see .night below. */
 :root {
-  --color-background: #f7f7f3;
-  --color-surface: #ffffff;
-  --color-surface-raised: #fdfdfb;
-  --color-border: #e5e6e1;
-  --color-border-strong: #d4d6cf;
-  --color-text-primary: #131720;
-  --color-text-secondary: #48505e;
-  --color-text-muted: #79808e;
-  --color-accent-primary: #2447d8;
-  --color-accent-hover: #1d3ab8;
-  --color-accent-soft: rgba(36, 71, 216, 0.08);
-  --color-success: #1fa05c;
-  /* Tinted shadows carry the ink hue of the page, not pure black. */
-  --shadow-card: 0 1px 2px rgba(19, 23, 32, 0.04), 0 8px 24px rgba(19, 23, 32, 0.05);
-  --shadow-raised: 0 2px 4px rgba(19, 23, 32, 0.06), 0 16px 40px rgba(19, 23, 32, 0.1);
-  /* Cursor spotlight glow + ambient hero wash. */
-  --color-glow: rgba(36, 71, 216, 0.09);
-  --color-ambient: rgba(36, 71, 216, 0.055);
+  color-scheme: light;
+
+  --bg: #e3f0ef;
+  --surface: #f5fbfa;
+  --line: #b4cfd0;
+  --ink: #06222b;
+  --ink-2: #33545d;
+
+  --button: #06222b;
+  --button-hover: #0f4252;
+  --button-ink: #fff3dd;
+  --error: #b3261e;
+
+  --h0: #d6451f;
+  --h1: #a86a00;
+  --h2: #0b8560;
+  --h3: #0f72bd;
+  --h4: #c23a82;
+  --h5: #6a51cf;
 }
 
-.dark {
-  --color-background: #0d1117;
-  --color-surface: #151b24;
-  --color-surface-raised: #1a212c;
-  --color-border: rgba(226, 232, 240, 0.09);
-  --color-border-strong: rgba(226, 232, 240, 0.16);
-  --color-text-primary: #e8ebf1;
-  --color-text-secondary: #a7b0bd;
-  --color-text-muted: #7d8692;
-  --color-accent-primary: #8ba0ff;
-  --color-accent-hover: #a5b5ff;
-  --color-accent-soft: rgba(139, 160, 255, 0.11);
-  --color-success: #3cc484;
-  --shadow-card: 0 1px 2px rgba(2, 6, 18, 0.4), 0 8px 24px rgba(2, 6, 18, 0.32);
-  --shadow-raised: 0 2px 6px rgba(2, 6, 18, 0.46), 0 18px 44px rgba(2, 6, 18, 0.4);
-  --color-glow: rgba(139, 160, 255, 0.14);
-  --color-ambient: rgba(139, 160, 255, 0.07);
-}
+/* Petrol, with the graph's own hues (see components/graph/palette.ts). */
+.dark,
+.night,
+.terminal {
+  color-scheme: dark;
 
-html {
-  scroll-behavior: smooth;
-  overscroll-behavior: none;
-}
+  --bg: #06222b;
+  --deep: #041a21;
+  --surface: #0c313d;
+  --line: #22505d;
+  --ink: #eef7f4;
+  --ink-2: #a9c4c6;
+  --cream: #ffe9c7;
 
-body {
-  margin: 0;
-  font-family: "Instrument Sans", system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: var(--color-background);
-  color: var(--color-text-secondary);
-  overscroll-behavior: none;
-  line-height: 1.6;
-}
+  --button: #ffe9c7;
+  --button-hover: #ffffff;
+  --button-ink: #1c1608;
+  --error: #ff9d8a;
 
-::selection {
-  background-color: var(--color-accent-soft);
-  color: inherit;
-}
-
-button,
-a,
-[role="button"] {
-  touch-action: manipulation;
-}
-
-#root {
-  min-height: 100vh;
+  --h0: #ff7f5c;
+  --h1: #ffc65c;
+  --h2: #63e0b4;
+  --h3: #66c5ff;
+  --h4: #ff94c6;
+  --h5: #c3b2ff;
 }
 
 @layer base {
-  button:not(:disabled),
-  [role="button"]:not(:disabled),
-  a {
-    cursor: pointer;
+  html {
+    scroll-behavior: smooth;
+
+    @media (prefers-reduced-motion: reduce) {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    overflow-x: clip;
+    background: var(--bg);
+    color: var(--ink-2);
+    font: 400 1.0625rem/1.6 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
   h1,
   h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    font-family: "Schibsted Grotesk", system-ui, sans-serif;
-    color: var(--color-text-primary);
-  }
-
-  h1 {
-    letter-spacing: -0.03em;
-  }
-
-  h2,
   h3 {
-    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-family: var(--font-heading);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
-}
 
-@utility focus-ring {
-  &:focus-visible {
-    outline: 2px solid var(--color-accent-primary);
-    outline-offset: 2px;
+  p {
+    text-wrap: pretty;
   }
-}
 
-/* ── Atmosphere ──────────────────────────────────────────────
-   Two fixed layers behind the content: a soft radial accent wash
-   (heavier near the top, where the hero lives) and a fine grain
-   overlay that breaks the digital flatness of large surfaces.
-   Both sit at negative z-index so they never paint over overlays
-   like the Terminal modal (z-50) or intercept pointer events. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(52rem 32rem at 78% -8%, var(--color-ambient), transparent 70%),
-    radial-gradient(40rem 26rem at 6% 12%, var(--color-ambient), transparent 65%);
-}
-
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.55;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.34'/%3E%3C/svg%3E");
-}
-
-.dark body::after {
-  opacity: 0.4;
-}
-
-/* The atmospheric layers are screen-only; printing doesn't need grain. */
-@media print {
-  body::before,
-  body::after {
-    display: none;
+  a,
+  button,
+  summary,
+  label {
+    touch-action: manipulation;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
   }
-}
 
-/* Balanced headline wrapping: no orphaned last words. */
-h1,
-h2,
-.balance {
-  text-wrap: balance;
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--ink);
+    color: var(--bg);
+  }
 }

@@ -1,3 +1,4 @@
+import { useLanguage } from '../../context/LanguageContext';
 import { useSkipLink } from '../../hooks/useAccessibility';
 
 /**
@@ -5,16 +6,15 @@ import { useSkipLink } from '../../hooks/useAccessibility';
  * Hidden by default, visible on focus
  */
 export function SkipLink() {
+  const { t } = useLanguage();
   const { skipToContent } = useSkipLink('main-content');
 
   return (
     <button
       onClick={skipToContent}
-      className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100]
-                 focus:px-4 focus:py-2 focus:bg-accent-primary focus:text-white focus:rounded-lg
-                 focus:font-medium focus:text-sm focus:outline-none focus:ring-2 focus:ring-accent-hover"
+      className="button button-primary sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:px-5"
     >
-      Skip to main content
+      {t('ui.skip')}
     </button>
   );
 }

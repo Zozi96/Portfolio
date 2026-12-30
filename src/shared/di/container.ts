@@ -1,4 +1,3 @@
-import type { IEmailService } from '../services/email/email.service.interface';
 import type { IAnalyticsService } from '../services/analytics/analytics.service.interface';
 import type { IStorageRepository } from '../services/storage/storage.repository.interface';
 import { ServiceFactory } from './service-factory';
@@ -6,7 +5,7 @@ import { ServiceFactory } from './service-factory';
 /**
  * Service Registry Type
  */
-type ServiceType = 'email' | 'analytics' | 'storage';
+type ServiceType = 'analytics' | 'storage';
 
 /**
  * Dependency Injection Container
@@ -41,9 +40,6 @@ export class DIContainer {
     console.group('🚀 Initializing Services');
 
     try {
-      // Register email service
-      this.register('email', ServiceFactory.createEmailService());
-
       // Register analytics service
       const analyticsService = ServiceFactory.createAnalyticsService();
       this.register('analytics', analyticsService);
@@ -87,13 +83,6 @@ export class DIContainer {
     }
 
     return service;
-  }
-
-  /**
-   * Get Email Service
-   */
-  getEmailService(): IEmailService {
-    return this.resolve<IEmailService>('email');
   }
 
   /**

@@ -1,0 +1,1077 @@
+.wrap {
+  width: min(100% - 2.5rem, 80rem);
+  margin-inline: auto;
+}
+
+.band {
+  padding-block: clamp(4.5rem, 9vw, 8.5rem);
+
+  /* On small screens the padding alone would leave headings under the header. */
+  @media (max-width: 63.99rem) {
+    scroll-margin-top: 1.75rem;
+  }
+}
+
+/* Petrol surface in both themes: header, stage, contact and footer. */
+.night {
+  background: var(--bg);
+  color: var(--ink-2);
+}
+
+.section-head {
+  margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+
+  p {
+    max-width: 56ch;
+    margin-top: 1.25rem;
+    font-size: 1.1875rem;
+  }
+}
+
+h2 {
+  max-width: 19ch;
+  font-size: clamp(2.125rem, 4.6vw, 3.875rem);
+  font-weight: 800;
+  line-height: 1.02;
+}
+
+/* ── Palette by position ────────────────────────────────────── */
+[data-hue="0"] { --hue: var(--h0); }
+[data-hue="1"] { --hue: var(--h1); }
+[data-hue="2"] { --hue: var(--h2); }
+[data-hue="3"] { --hue: var(--h3); }
+[data-hue="4"] { --hue: var(--h4); }
+[data-hue="5"] { --hue: var(--h5); }
+
+/* ── Header ─────────────────────────────────────────────────── */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.site-header-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 4.5rem;
+}
+
+.site-name {
+  margin-right: auto;
+  border-radius: 4px;
+  color: var(--ink);
+  font: 800 1.1875rem/1 var(--font-heading);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* Very small phones: keep name, language, theme and menu on one row. */
+@media (max-width: 23rem) {
+  .site-header-row {
+    gap: 0;
+  }
+
+  .site-name {
+    font-size: 1.0625rem;
+  }
+
+  .tool-button.tool-terminal {
+    display: none;
+  }
+}
+
+.site-menu {
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    border-radius: 6px;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.4em;
+
+    &:hover {
+      text-decoration-line: underline;
+    }
+
+    &[aria-current] {
+      text-decoration: underline 3px var(--cream);
+    }
+  }
+
+  /* Inline row when there is room, native popover when there is not. */
+  &:not([popover]) {
+    display: flex;
+    gap: 1.75rem;
+    margin-right: 0.75rem;
+  }
+
+  &[popover] {
+    position: fixed;
+    inset: 4.5rem 1rem auto auto;
+    width: min(18rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 6rem);
+    margin: 0;
+    padding: 0.75rem;
+    overflow: auto;
+    border: 0;
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 24px 48px -12px rgb(0 0 0 / 0.5);
+
+    a {
+      min-height: 3rem;
+      padding-inline: 0.875rem;
+      font-size: 1.1875rem;
+
+      &:hover {
+        background: var(--line);
+      }
+    }
+  }
+}
+
+.tool-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 600;
+  line-height: 1;
+
+  &:hover {
+    background: var(--surface);
+  }
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 600;
+  line-height: 1.1;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    translate 0.1s;
+
+  &:active {
+    translate: 0 1px;
+  }
+
+  &:disabled {
+    opacity: 0.65;
+  }
+
+  svg {
+    flex: none;
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+}
+
+.button-primary {
+  background: var(--button);
+  color: var(--button-ink);
+
+  &:hover {
+    background: var(--button-hover);
+  }
+}
+
+.button-secondary {
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ink) 45%, transparent);
+
+  &:hover {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+}
+
+.link,
+.link-button {
+  border-radius: 3px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline 2px;
+  text-underline-offset: 0.28em;
+
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+.link-button {
+  min-height: 2.75rem;
+}
+
+.chip {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.95rem;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 1px var(--line);
+
+  &:hover {
+    background: var(--line);
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--button);
+    color: var(--button-ink);
+    box-shadow: none;
+  }
+}
+
+/* ── Stage ──────────────────────────────────────────────────── */
+.stage {
+  /* The header floats over the canvas, so the graph uses the whole screen. */
+  margin-top: -4.5rem;
+}
+
+.stage-view {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.stage-canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.5s;
+
+  &.is-ready {
+    opacity: 1;
+  }
+
+  &.is-face {
+    cursor: default;
+  }
+
+  &:active:not(.is-face) {
+    cursor: grabbing;
+  }
+
+  @media (min-width: 900px) {
+    /* Keeps stray nodes away from the text column. */
+    mask: linear-gradient(90deg, transparent calc(50% - 9rem), #000 calc(50% + 2rem));
+  }
+}
+
+.stage-text {
+  position: relative;
+  margin-top: -100svh;
+  pointer-events: none;
+
+  a,
+  button,
+  input,
+  label {
+    pointer-events: auto;
+  }
+}
+
+.stage-screen {
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  padding-top: 4.5rem;
+
+  & + & {
+    min-height: 130svh;
+    padding-bottom: 18svh;
+  }
+
+  /* The drawing sits above the text, whatever the height of the phone. */
+  @media (max-width: 899px) {
+    align-items: flex-end;
+    padding-block: 42svh 1.5rem;
+
+    & + & {
+      min-height: 120svh;
+      padding-block: 46svh 2rem;
+    }
+  }
+}
+
+.stage-copy {
+  max-width: 35rem;
+
+  h1 {
+    font-size: clamp(3.125rem, 7.6vw, 7rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 0.9;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 3.9vw, 3.375rem);
+  }
+
+  .actions {
+    margin-top: 1.75rem;
+  }
+
+  @media (max-width: 899px) {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    max-width: none;
+    padding-top: 2rem;
+    background: linear-gradient(transparent, color-mix(in srgb, var(--bg) 90%, transparent) 3rem);
+  }
+}
+
+.stage-role {
+  margin-top: 1.25rem;
+  color: var(--cream);
+  font: 600 clamp(1.25rem, 2vw, 1.75rem) / 1.2 var(--font-heading);
+  letter-spacing: -0.015em;
+}
+
+.stage-lead {
+  max-width: 33rem;
+  margin-top: 1.125rem;
+  color: var(--ink);
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+}
+
+.stage-caption {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  max-width: 31rem;
+  margin-top: 2rem;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+
+  > p {
+    min-height: 2.9em;
+  }
+
+  @media (max-width: 899px) {
+    margin-top: 1.25rem;
+
+    > p {
+      display: none;
+    }
+  }
+}
+
+.function-search {
+  width: 100%;
+  max-width: 33rem;
+  margin-top: 1.75rem;
+
+  /* Right under the graph, so that both fit on a phone's screen. */
+  @media (max-width: 899px) {
+    margin-top: 1rem;
+
+    & ~ .actions {
+      order: 2;
+    }
+
+    .stage-copy > .stage-lead:has(~ &) {
+      order: 1;
+    }
+  }
+
+  > label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.function-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: 0.75rem;
+
+  > p {
+    min-height: 1.5rem;
+    color: var(--cream);
+    font-weight: 600;
+  }
+}
+
+/* ── What Spoor left behind ─────────────────────────────────── */
+.decisions {
+  display: grid;
+  gap: 3.5rem clamp(3rem, 6vw, 6rem);
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  ul {
+    display: grid;
+    gap: 2.75rem;
+  }
+
+  h3 {
+    font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  s {
+    text-decoration: line-through 0.085em;
+    text-decoration-color: var(--hue);
+    text-decoration-skip-ink: none;
+  }
+
+  li:nth-child(1) { --hue: var(--h0); }
+  li:nth-child(2) { --hue: var(--h1); }
+  li:nth-child(3) { --hue: var(--h2); }
+
+  li p {
+    margin-top: 0.75rem;
+    max-width: 46ch;
+  }
+
+  li .decision-instead {
+    margin-top: 0.5rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  figure {
+    @media (min-width: 64rem) {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+
+  figure a {
+    display: block;
+    border-radius: 12px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  figcaption {
+    max-width: 58ch;
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+}
+
+/* ── Hash Forge ─────────────────────────────────────────────── */
+.forge {
+  display: grid;
+  gap: 3rem clamp(3rem, 6vw, 6rem);
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  h2 {
+    max-width: 13ch;
+  }
+}
+
+.code-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.125rem;
+  border-radius: 99px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 0.9375rem/1.4 var(--font-code);
+  box-shadow: inset 0 0 0 1px var(--line);
+
+  .chip {
+    background: var(--button);
+    color: var(--button-ink);
+    font-family: var(--font-body);
+    box-shadow: none;
+  }
+}
+
+.bits {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  margin-top: 1.5rem;
+
+  @media (min-width: 40rem) {
+    grid-template-columns: repeat(32, 1fr);
+  }
+
+  i {
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--line);
+    scale: 0.26;
+    transition:
+      scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1),
+      background-color 0.2s;
+
+    &.on {
+      background: var(--hue);
+      scale: 0.86;
+    }
+  }
+}
+
+/* ── Client systems ─────────────────────────────────────────── */
+.projects {
+  display: grid;
+  gap: 4rem clamp(2.5rem, 5vw, 5rem);
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+
+    .project:first-child {
+      grid-row: span 2;
+    }
+  }
+}
+
+.project-text {
+  margin-top: 1.5rem;
+
+  h3 {
+    font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+    font-weight: 700;
+    line-height: 1.12;
+  }
+
+  p {
+    max-width: 54ch;
+    margin-top: 0.75rem;
+  }
+
+  .project-kind {
+    margin-top: 0.35rem;
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .project-stack {
+    font-size: 0.9375rem;
+  }
+}
+
+.system {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+
+  line {
+    stroke: var(--hue, var(--ink-2));
+    stroke-width: 1.2;
+    opacity: 0.45;
+  }
+
+  circle {
+    fill: var(--hue, var(--ink-2));
+  }
+
+  .hollow {
+    fill: var(--bg);
+    stroke: var(--hue);
+    stroke-width: 2;
+    stroke-dasharray: 3 3;
+  }
+
+  text {
+    fill: var(--ink);
+    font: 600 15px var(--font-body);
+  }
+
+  .flow {
+    stroke: var(--ink);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-dasharray: 0 2;
+    opacity: 0;
+  }
+}
+
+/* The drawings shrink with the screen; their labels must stay readable. */
+@media (max-width: 40rem) {
+  .system text {
+    font-size: 17px;
+  }
+
+  .project:first-child .system text {
+    font-size: 27px;
+  }
+
+  .button {
+    padding-inline: 1.1rem;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project:hover .flow {
+    opacity: 1;
+    animation: flow 1.4s linear infinite;
+  }
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+/* ── Career graph ───────────────────────────────────────────── */
+.career {
+  position: relative;
+  display: grid;
+  gap: 3.5rem;
+
+  @media (min-width: 64rem) {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: 0 clamp(6rem, 13vw, 12rem);
+    align-items: start;
+  }
+}
+
+.career-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+
+  line {
+    stroke: var(--hue);
+    stroke-width: 1;
+    opacity: 0.3;
+    transition: opacity 0.2s;
+
+    &.is-lit {
+      stroke-width: 1.8;
+      opacity: 1;
+    }
+  }
+}
+
+.career-dot {
+  display: inline-block;
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--ink-2);
+}
+
+.role {
+  border-bottom: 1px solid var(--line);
+
+  &:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  summary {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 1rem;
+    padding-block: 1.25rem;
+    list-style: none;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover .role-company {
+      text-decoration: underline 2px;
+      text-underline-offset: 0.2em;
+    }
+
+    > span {
+      grid-column: 2;
+    }
+
+    .career-dot {
+      grid-area: 1 / 3;
+      width: 1rem;
+      height: 1rem;
+      background: var(--hue);
+      transition: scale 0.25s cubic-bezier(0.3, 1.6, 0.5, 1);
+    }
+  }
+
+  &.is-lit summary .career-dot {
+    scale: 1.6;
+  }
+}
+
+.role-company {
+  color: var(--ink);
+  font: 700 1.5rem/1.15 var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.role-title {
+  margin-top: 0.25rem;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.role-summary {
+  max-width: 50ch;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.5;
+
+  /* The full list says the same in detail. */
+  [open] > summary > & {
+    display: none;
+  }
+}
+
+.role-toggle {
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--ink);
+  transition: rotate 0.2s;
+
+  [open] > summary > & {
+    rotate: 45deg;
+  }
+}
+
+.role-body {
+  padding: 0.25rem 0 2rem 2.25rem;
+
+  li {
+    position: relative;
+    max-width: 62ch;
+    padding-left: 1.25rem;
+    font-size: 1rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.6em;
+      left: 0;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 50%;
+      background: var(--hue);
+    }
+
+    & + li {
+      margin-top: 0.75rem;
+    }
+  }
+}
+
+.role-tools {
+  max-width: 62ch;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+
+  strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* The graph itself shows them when there is room for it. */
+  @media (min-width: 64rem) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+
+.career-education {
+  margin-top: 2rem;
+
+  h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  p {
+    margin-top: 0.25rem;
+  }
+}
+
+.career-tools {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+
+  h3 {
+    margin-bottom: 0.625rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+
+    /* Hides the lines that pass behind the words. */
+    width: fit-content;
+    background: var(--bg);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+}
+
+.career-status {
+  min-height: 1.6em;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.career-others {
+  font-size: 0.9375rem;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.85rem 0.3rem 0.7rem;
+  border-radius: 99px;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  box-shadow: inset 0 0 0 1px var(--line);
+
+  &:hover {
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--ink-2);
+  }
+
+  &.is-lit {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1.5px var(--hue, var(--ink));
+
+    .career-dot {
+      background: var(--hue, var(--ink));
+    }
+  }
+
+  &[aria-pressed="true"] {
+    background: var(--button);
+    color: var(--button-ink);
+
+    .career-dot {
+      background: currentColor;
+    }
+  }
+}
+
+/* ── Fields ─────────────────────────────────────────────────── */
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+
+  > label,
+  > legend {
+    color: var(--ink);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+.input {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.7rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--ink-2) 75%, transparent);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--font-body);
+
+  &::placeholder {
+    color: var(--ink-2);
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    border-color: var(--ink);
+    outline-offset: 0;
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--error);
+    box-shadow: 0 0 0 1px var(--error);
+  }
+}
+
+.field-error {
+  color: var(--error);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  label {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.1;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink-2) 75%, transparent);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--line);
+    }
+
+    &:has(:checked) {
+      background: var(--button);
+      color: var(--button-ink);
+      box-shadow: none;
+    }
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    appearance: none;
+    border-radius: inherit;
+    cursor: pointer;
+  }
+}
+
+/* ── Contact ────────────────────────────────────────────────── */
+.contact-band {
+  padding-bottom: 0;
+}
+
+.contact {
+  display: grid;
+  gap: 2.5rem clamp(3rem, 6vw, 6rem);
+
+  h2 {
+    max-width: 14ch;
+  }
+
+  @media (min-width: 64rem) {
+    grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.contact-form {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+
+  @media (min-width: 64rem) {
+    grid-area: 1 / 2 / 3 / 3;
+    padding-bottom: clamp(4.5rem, 9vw, 8.5rem);
+  }
+}
+
+/* The shoulders end where the footer begins. */
+.portrait {
+  align-self: end;
+  width: min(100%, 30rem);
+  aspect-ratio: 1;
+  touch-action: pan-y;
+
+  @media (max-width: 63.99rem) {
+    order: 1;
+    width: min(100%, 24rem);
+    margin-inline: auto;
+  }
+}
+
+/* ── Footer ─────────────────────────────────────────────────── */
+.site-footer {
+  position: relative;
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+  background: var(--deep);
+}
+
+/* ── Terminal ───────────────────────────────────────────────── */
+.terminal {
+  width: min(48rem, calc(100vw - 2rem));
+  max-width: none;
+  height: min(37.5rem, 85dvh);
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 12px;
+  background: var(--deep);
+  color: var(--ink-2);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 30px 80px rgb(0 0 0 / 0.5);
+  font: 400 0.875rem/1.55 var(--font-code);
+
+  &[open] {
+    display: flex;
+    flex-direction: column;
+  }
+
+  &::backdrop {
+    background: rgb(2 14 18 / 0.7);
+  }
+}

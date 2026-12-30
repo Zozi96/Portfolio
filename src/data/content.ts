@@ -1,14 +1,9 @@
-interface ProjectMetric {
-  label: string;
-  value: string;
-  live?: "pypi_version" | "github_stars";
-}
-
 interface ProjectItem {
   title: string;
   category: string;
+  /** Printed on the CVs, without the protocol. */
+  url?: string;
   description: string;
-  metrics: ProjectMetric[];
   stack: string[];
   liveStats?: {
     pypi?: string;
@@ -16,15 +11,15 @@ interface ProjectItem {
   };
 }
 
-interface FocusArea {
-  title: string;
-  description: string;
-}
-
 interface ExperienceRole {
   title: string;
   company: string;
   period: string;
+  /** Inclusive `YYYY-MM` months; `end: null` means the role is current. */
+  start: string;
+  end: string | null;
+  /** One or two sentences for the site; the CVs print `description`. */
+  summary: string;
   description: string[];
   tools: string[];
 }
@@ -50,77 +45,81 @@ export interface Content {
     ogDescription: string;
   };
   nav: {
-    home: string;
-    focus: string;
+    spoor: string;
+    forge: string;
     projects: string;
-    personal: string;
-    stack: string;
     experience: string;
     contact: string;
     menu: string;
   };
   hero: {
-    badge: string;
-    eyebrow: string;
     name: string;
-    title: string;
-    titleAccent: string;
+    lead: string;
+    /** Professional summary printed on both CVs. */
     subtitle: string;
     card: {
-      title: string;
-      statusLabel: string;
-      statusValue: string;
-      roleLabel: string;
       roleValue: string;
-      locationLabel: string;
       locationValue: string;
-      emailLabel: string;
-      downloadCv: string;
     };
-    availability: string;
-    location: string;
     cta1: string;
-    cta2: string;
     cta3: string;
-    stats: {
-      years: string;
-      projects: string;
-      industries: string;
-    };
-    commandLabel: string;
     terminalHint: string;
+    faceCaption: string;
+    codeCaption: string;
+    showFace: string;
+    showCode: string;
+    pause: string;
+    play: string;
+    faceLabel: string;
+    codeLabel: string;
   };
-  sectionLabels: {
-    focus: string;
-    projects: string;
-    personalProjects: string;
-    techStack: string;
-    experience: string;
-    contact: string;
-  };
-  focus: {
+  spoor: {
     title: string;
-    intro: string;
-    areas: FocusArea[];
+    body: string;
+    searchLabel: string;
+    suggestionsLabel: string;
+    matchOne: string;
+    matchMany: string;
+    matchNone: string;
+    site: string;
+    source: string;
+    shotAlt: string;
+    facts: string;
+    droppedTitle: string;
+    droppedIntro: string;
+    dropped: { what: string; why: string; instead: string }[];
   };
   projects: {
     title: string;
     intro: string;
+    before: string;
+    after: string;
     items: ProjectItem[];
   };
   personalProjects: {
     title: string;
-    intro: string;
     items: ProjectItem[];
+    demo: {
+      inputLabel: string;
+      outputLabel: string;
+      changed: string;
+      idle: string;
+      note: string;
+      copy: string;
+      copied: string;
+    };
   };
   techStack: {
-    title: string;
-    intro: string;
     categories: TechStackCategory[];
   };
   experience: {
     title: string;
     intro: string;
+    toolsLabel: string;
+    /** Headings of the tool groups in data/career.ts, same order. */
+    groups: string[];
+    toolCount: string;
+    alsoLabel: string;
     roles: ExperienceRole[];
   };
   education: {
@@ -130,21 +129,15 @@ export interface Content {
   contact: {
     title: string;
     intro: string;
-    sideTitle: string;
-    sideDescription: string;
     sideAvailability: string;
-    sideEmailLabel: string;
-    sideLocationLabel: string;
-    nameLabel: string;
-    emailLabel: string;
     typeLabel: string;
     subjectLabel: string;
     messageLabel: string;
-    sendButton: string;
-    sending: string;
-    success: string;
-    error: string;
-    selectPlaceholder: string;
+    openGmail: string;
+    openMailApp: string;
+    writeEmail: string;
+    hint: string;
+    drafted: string;
     subjectPlaceholder: string;
     messagePlaceholder: string;
     types: {
@@ -153,12 +146,23 @@ export interface Content {
       consultancy: string;
       other: string;
     };
+    errors: {
+      required: string;
+      tooShort: string;
+      tooLong: string;
+    };
+  };
+  ui: {
+    skip: string;
+    openTerminal: string;
+    closeTerminal: string;
+    switchLanguage: string;
+    toDark: string;
+    toLight: string;
+    primaryNav: string;
   };
   footer: {
-    contact: string;
     description: string;
-    navigation: string;
-    signature: string;
     illustratedCv: string;
     email: string;
     github: string;
@@ -187,150 +191,131 @@ export const content: LocalizedContent = {
         "I design resilient systems, data-heavy platforms, and cloud architecture that teams can actually scale.",
     },
     nav: {
-      home: "Home",
-      focus: "Focus",
-      projects: "Projects",
-      personal: "Labs",
-      stack: "Stack",
+      spoor: "Spoor",
+      forge: "Hash Forge",
+      projects: "Client work",
       experience: "Experience",
       contact: "Contact",
       menu: "Menu",
     },
     hero: {
-      badge: "Open to senior backend roles",
-      eyebrow: "Portfolio / Senior software engineering",
       name: "Zozimo Fernández",
-      title: "Backend systems engineered to survive production.",
-      titleAccent: "survive production",
+      lead: "I design distributed systems, data pipelines and cloud infrastructure. When a tool doesn’t convince me, I write my own.",
       card: {
-        title: "Availability",
-        statusLabel: "Status",
-        statusValue: "Available",
-        roleLabel: "Role",
         roleValue: "Senior Software Engineer",
-        locationLabel: "Location",
         locationValue: "Villahermosa, MX · Remote",
-        emailLabel: "Email",
-        downloadCv: "Download CV (PDF)",
       },
       subtitle:
         "Senior Software Engineer focused on distributed, event-driven systems, Python, .NET, data engineering, and cloud architecture. I ship production-grade systems with strong fundamentals and clean boundaries.",
-      availability: "Available for senior engineering, backend architecture, and high-leverage consulting.",
-      location: "Based in Villahermosa, Mexico, collaborating with international teams.",
-      cta1: "Explore selected work",
-      cta2: "GitHub",
+      cta1: "See my work",
       cta3: "Download CV",
-      stats: {
-        years: "Years building",
-        projects: "Shipped engagements",
-        industries: "Industries",
-      },
-      commandLabel: "terminal shortcuts",
-      terminalHint: "Press Ctrl/Cmd + K to open the terminal mode",
+      terminalHint: "Press Ctrl/Cmd + K to open the terminal",
+      faceCaption: "This is me, drawn with dots. Move your pointer over them.",
+      codeCaption:
+        "This is the code of Spoor, my search engine for AI agents: 638 functions and 1,464 real calls. Spin it, or point at a dot.",
+      showFace: "Show my face",
+      showCode: "Show my code",
+      pause: "Pause the animation",
+      play: "Play the animation",
+      faceLabel: "Portrait of Zozimo Fernández drawn with coloured dots",
+      codeLabel: "Call graph of Spoor in 3D: every dot is a function and every line is a call",
     },
-    sectionLabels: {
-      focus: "Where I create leverage",
-      projects: "Client work",
-      personalProjects: "Open source",
-      techStack: "Tech stack",
-      experience: "Career timeline",
-      contact: "Start a conversation",
-    },
-    focus: {
-      title: "Systems, data, and delivery with engineering taste.",
-      intro:
-        "I usually sit where architecture, execution, and performance all matter at the same time. The sweet spot is turning messy requirements into stable systems that teams can extend without fear.",
-      areas: [
+    spoor: {
+      title: "Spoor finds code for AI agents without burning their context",
+      body: "Here is its own code, sorted by module. In Django, 7,109 files, it finds a class in 3 ms where ripgrep takes 198, and it returns only what fits in the agent’s token budget.",
+      searchLabel: "Search its functions",
+      suggestionsLabel: "Suggested searches",
+      matchOne: "function matches",
+      matchMany: "functions match",
+      matchNone: "No function matches. Try graph or parse.",
+      site: "Open getspoor.dev",
+      source: "Read the source",
+      shotAlt: "Home page of getspoor.dev, with the headline “Code search your agent can afford”",
+      facts: "Version 0.9, still pre-alpha. One binary written in Blood, MIT licensed, with an MCP server and native hooks for 11 agents.",
+      droppedTitle: "Three things I threw out of Spoor",
+      droppedIntro:
+        "Anyone can list what they built. I learn more from what a project left behind, so I keep a written record of every decision.",
+      dropped: [
         {
-          title: "Distributed Systems & Architecture",
-          description:
-            "Service boundaries, fault tolerance, long-term maintainability, and backend design that survives real traffic instead of just passing the demo.",
+          what: "SQLite",
+          why: "With it, and with a check of every file on each query, a search took between 166 and 639 ms.",
+          instead: "I wrote a binary index that is read straight from memory. On Django, searches now take 3 to 10 ms.",
         },
         {
-          title: "Data Engineering",
-          description:
-            "Batch and pipeline design with Python, PySpark, and AWS Glue for high-volume ingestion, transformation, and operational reporting.",
+          what: "Hooks that decide",
+          why: "One of Spoor’s warnings was approving the very command it warned about: an rm ran without asking.",
+          instead: "Now hooks inform the agent and never grant permission.",
         },
         {
-          title: "Cloud Delivery",
-          description:
-            "AWS infrastructure, Dockerized deployments, and pragmatic operational choices that improve reliability without turning the stack into theater.",
+          what: "The end-of-turn check",
+          why: "It would stop an agent that left broken references behind. Before building it, I measured the problem on 60 tasks.",
+          instead: "Not one left a broken reference in code, so I didn’t build it.",
         },
       ],
     },
     projects: {
-      title: "Selected client work",
+      title: "Systems I build for others",
       intro:
-        "A few examples of the kind of systems I enjoy building: operationally heavy, business-critical, and meant to hold up after the first release.",
+        "They belong to clients, so they appear without names or screenshots. The shape of each system is real.",
+      before: "Before",
+      after: "Django on EKS",
       items: [
         {
-          title: "Advanta Health Platform",
-          category: ".NET / Healthcare Platform",
+          title: "Multi-tenant health platform",
+          category: "Architecture and backend",
           description:
-            "Enterprise healthcare platform composed of multiple C# and ASP.NET services, with modern Blazor interfaces and Windows-based infrastructure backed by SQL Server.",
-          metrics: [
-            { label: "Microservices", value: "12+" },
-            { label: "Core stack", value: ".NET/C#" },
-            { label: "Infra", value: "Windows" },
-          ],
-          stack: [
-            "C#",
-            "ASP.NET Core",
-            "Blazor",
-            "SQL Server",
-            "Windows Server",
-          ],
+            "C# and FastAPI services behind a YARP gateway that checks who is calling and for which tenant. PostgreSQL and SQL Server keep each tenant’s data apart.",
+          stack: ["C#", "ASP.NET Core", "FastAPI", "YARP", "Blazor", "SQL Server", "PostgreSQL", "Windows Server"],
         },
         {
-          title: "Wag Hotels Backend",
-          category: "Python / Platform Backend",
+          title: "Hospitality platform backend",
+          category: "Migration to Kubernetes",
           description:
-            "Scalable Django services for hospitality operations, paired with AWS infrastructure, MySQL data management, and Docker-based delivery across environments.",
-          metrics: [
-            { label: "Framework", value: "Django" },
-            { label: "Data", value: "MySQL" },
-            { label: "Cloud", value: "AWS" },
-          ],
-          stack: ["Python", "Django", "MySQL", "Docker", "AWS"],
+            "A year moving Django services from legacy infrastructure to containers on AWS EKS, where they scale and recover on their own.",
+          stack: ["Python", "Django", "MySQL", "Docker", "AWS EKS"],
         },
         {
-          title: "Bob Finance Data Pipeline",
-          category: "Data Engineering / ETL",
+          title: "Finance data pipeline",
+          category: "Data engineering",
           description:
-            "High-volume ETL pipelines on AWS Glue using Python and PySpark to process parquet and CSV sources with optimized transforms and better operational throughput.",
-          metrics: [
-            { label: "Platform", value: "AWS Glue" },
-            { label: "Engine", value: "PySpark" },
-            { label: "Formats", value: "Parquet/CSV" },
-          ],
-          stack: ["Python", "PySpark", "AWS Glue", "Parquet", "ETL"],
+            "High-volume ETL: Parquet and CSV files of every shape on S3, brought into order with PySpark on AWS Glue.",
+          stack: ["Python", "PySpark", "AWS Glue", "AWS S3"],
         },
       ],
     },
     personalProjects: {
-      title: "Open source and personal bets",
-      intro:
-        "I also like building small, sharp tools. Usually backend-first, security-conscious, and designed to be pleasant to use by other engineers.",
+      title: "Hash Forge: eleven algorithms, zero dependencies",
       items: [
+        {
+          title: "Spoor",
+          category: "Code search for AI agents",
+          url: "getspoor.dev",
+          description:
+            "Code search and code graph for AI agents: one binary written in Blood, with an MCP server and integrations for 11 agents. In Django (7,109 files) it finds a class in 3 ms (ripgrep: 198 ms) and keeps every answer within a token budget. MIT, pre-alpha.",
+          stack: ["Blood", "MCP", "Trigram index", "mmap", "Code graph"],
+          liveStats: { github: "Zozi96/spoor" },
+        },
         {
           title: "hash-forge",
           category: "Open Source Python Library",
+          url: "github.com/Zozi96/hash-forge",
           description:
-            "A lightweight Python hashing toolkit with more than ten secure algorithms, async support, builder patterns, batch operations, and clean configuration ergonomics.",
-          metrics: [
-            { label: "Algorithms", value: "10+" },
-            { label: "Version", value: "—", live: "pypi_version" },
-            { label: "Stars", value: "—", live: "github_stars" },
-          ],
-          stack: ["Python", "asyncio", "bcrypt", "Argon2", "PBKDF2"],
+            "One manager for eleven hashing algorithms in Python, on a native Rust core with no runtime dependencies. It handles sync, async and batch work, enforces safe minimums, and flags stored hashes that need an upgrade.",
+          stack: ["Python", "Rust", "asyncio", "bcrypt", "Argon2", "PBKDF2"],
           liveStats: { pypi: "hash-forge", github: "Zozi96/hash-forge" },
         },
       ],
+      demo: {
+        inputLabel: "Change one letter and watch how many dots flip",
+        outputLabel: "Stored hash",
+        changed: "of 256 bits flipped by your last edit",
+        idle: "256 bits, one dot each",
+        note: "A real PBKDF2-SHA256 hash in the format Hash Forge stores, computed in your browser. What you type never leaves this page.",
+        copy: "Copy",
+        copied: "Copied",
+      },
     },
     techStack: {
-      title: "Tools I trust in production",
-      intro:
-        "The tools I reach for when delivery quality, runtime behavior, and maintainability matter.",
       categories: [
         {
           name: "Languages",
@@ -389,14 +374,21 @@ export const content: LocalizedContent = {
       ],
     },
     experience: {
-      title: "A track record across platform, product, and data work.",
+      title: "My career is a graph too",
       intro:
-        "Most of my work sits behind products people depend on. That means architecture decisions need to be practical, measurable, and maintainable by the next engineer who touches them.",
+        "Open a role to light up its tools, or pick a tool to see where I used it.",
+      toolsLabel: "Tools",
+      groups: ["Languages", "Frameworks and libraries", "Data", "Cloud and delivery", "Identity and observability"],
+      toolCount: "tools",
+      alsoLabel: "I also work with",
       roles: [
         {
           title: "Senior Software Engineer",
           company: "ArkusNexus",
           period: "March 2023 – Present",
+          start: "2023-03",
+          end: null,
+          summary: "I lead the architecture of a multi-tenant health platform. I also moved services to Kubernetes and built PySpark pipelines.",
           description: [
             "Lead architecture of distributed services for a multi-tenant health platform (ASP.NET Core + async FastAPI): designed a YARP API gateway with provider-agnostic JWT authorization — multi-audience validation, tenant/realm claims, and M2M client-credentials — unifying authentication across member-facing APIs.",
             "Built event-driven microservices consuming segment and geofence event streams, with PostgreSQL row-level security and SQL Server enforcing tenant isolation in a hybrid multi-tenant data model.",
@@ -428,6 +420,9 @@ export const content: LocalizedContent = {
           title: "Backend Tech Lead (Freelance)",
           company: "FlowSiti",
           period: "December 2024 – December 2025",
+          start: "2024-12",
+          end: "2025-12",
+          summary: "I led a distributed team that shipped async FastAPI services, with OAuth/OIDC sign-in and Celery queues.",
           description: [
             "Led a distributed team building async FastAPI microservices (Salesforce integration, notifications, schema validation) with clean REST design, dependency-injection wiring, and pytest coverage — all shipped as Docker containers.",
             "Implemented OAuth 2.0/OIDC + JWT authentication, provider-agnostic by design: openid-client discovery against AWS Cognito with jose-based claims verification, authorizing purely off JWT claims.",
@@ -458,8 +453,11 @@ export const content: LocalizedContent = {
           title: "Python Developer",
           company: "Adinfi",
           period: "April 2022 - March 2023",
+          start: "2022-04",
+          end: "2023-03",
+          summary: "I built the backend of a web platform with Django REST Framework, and the database that processes its invoices.",
           description: [
-            "Built the core backend for ADContent with Django REST Framework — REST API design with JWT authentication and a maintainable service structure, consumed by an Angular frontend.",
+            "Built the core backend for a web platform with Django REST Framework — REST API design with JWT authentication and a maintainable service structure, consumed by an Angular frontend.",
             "Designed a dedicated relational database architecture for invoice processing on MySQL and SQL Server, separating concerns to preserve long-term scalability.",
             "Improved system responsiveness through indexing strategy and query tuning on high-traffic environments.",
             "Drove Docker and docker-compose adoption and deployed containerized workloads on AWS ECS with S3 for object storage, standardizing local environments and deployment flows.",
@@ -480,6 +478,9 @@ export const content: LocalizedContent = {
           title: "Python Engineer (Tech Lead)",
           company: "mediQó",
           period: "December 2021 - May 2023",
+          start: "2021-12",
+          end: "2023-05",
+          summary: "I led the technical side of a health product, with geospatial search for providers on PostGIS.",
           description: [
             "Led technical direction for a HealthTech product on Django and Django REST Framework, balancing roadmap delivery with platform quality.",
             "Implemented geospatial provider matching and location-aware features with PostGIS on PostgreSQL and Google Maps.",
@@ -504,8 +505,11 @@ export const content: LocalizedContent = {
           title: "Python Developer",
           company: "XID - Digital Services",
           period: "June 2021 - December 2021",
+          start: "2021-06",
+          end: "2021-12",
+          summary: "I developed booking-engine services for a resort chain, with Flask and MySQL.",
           description: [
-            "Developed booking-engine services for Palace Resorts using Flask REST APIs, SQLAlchemy, and MySQL, with high-availability backend patterns.",
+            "Developed booking-engine services for a resort chain using Flask REST APIs, SQLAlchemy, and MySQL, with high-availability backend patterns.",
             "Refactored legacy code to improve maintainability and reduce operational friction.",
             "Collaborated on complex reservation APIs with cross-functional teams.",
             "Containerized services with Docker and ran them on AWS, strengthening platform stability with integration testing and safer error handling.",
@@ -523,6 +527,9 @@ export const content: LocalizedContent = {
           title: "Software Developer",
           company: "Binary Systems",
           period: "August 2020 - July 2021",
+          start: "2020-08",
+          end: "2021-07",
+          summary: "I built a real-estate CRM with Django and PostgreSQL, and fixed its production issues.",
           description: [
             "Built a custom CRM for real-estate workflows using Django templates, Bootstrap, and jQuery on PostgreSQL.",
             "Resolved production issues and delivered iterative features tied directly to operator workflows, including operational reports.",
@@ -551,25 +558,18 @@ export const content: LocalizedContent = {
       ],
     },
     contact: {
-      title: "Let’s build something that can survive production.",
+      title: "Which system is keeping you up at night?",
       intro:
-        "If you need backend architecture, data-heavy systems, or a senior engineer who moves fast and keeps the system clean, let's talk.",
-      sideTitle: "What I can help with",
-      sideDescription:
-        "Senior backend work, architecture reviews, cloud delivery, technical leadership, and selective consulting for teams that care about quality.",
-      sideAvailability: "Usually replying within 24 hours for serious inquiries.",
-      sideEmailLabel: "Direct email",
-      sideLocationLabel: "Location",
-      nameLabel: "Full name",
-      emailLabel: "Work or personal email",
+        "I’m open to senior software engineering roles, and to projects where the architecture matters. Tell me what you need solved.",
+      sideAvailability: "I usually reply within 24 hours.",
       typeLabel: "Inquiry type",
       subjectLabel: "Subject",
       messageLabel: "Message",
-      sendButton: "Send message",
-      sending: "Sending...",
-      success: "Message sent successfully.",
-      error: "Could not send the message. Please try again.",
-      selectPlaceholder: "Choose an inquiry type",
+      openGmail: "Open in Gmail",
+      openMailApp: "Use another mail app",
+      writeEmail: "Write the email",
+      hint: "Your email opens ready to send, so the reply lands in your own inbox.",
+      drafted: "Your draft is ready: review it and press send. If nothing opened, write to",
       subjectPlaceholder: "A quick headline helps",
       messagePlaceholder: "Tell me a bit about the context, constraints, and what you need solved.",
       types: {
@@ -578,12 +578,23 @@ export const content: LocalizedContent = {
         consultancy: "Consulting / architecture review",
         other: "Other",
       },
+      errors: {
+        required: "This field is required.",
+        tooShort: "Write at least 20 characters so I have some context.",
+        tooLong: "Keep it under 1000 characters.",
+      },
+    },
+    ui: {
+      skip: "Skip to main content",
+      openTerminal: "Open terminal",
+      closeTerminal: "Close terminal",
+      switchLanguage: "Cambiar a español",
+      toDark: "Switch to dark theme",
+      toLight: "Switch to light theme",
+      primaryNav: "Primary",
     },
     footer: {
-      contact: "Get in touch",
-      description: "Backend architecture, cloud delivery, and software that keeps its shape under real-world load.",
-      navigation: "Navigation",
-      signature: "Drafted, built, and shipped by Zozimo Fernández.",
+      description: "Software that keeps its shape under real-world load.",
       illustratedCv: "Detailed CV (PDF)",
       email: "zozi.fer96@gmail.com",
       github: "github.com/Zozi96",
@@ -605,150 +616,131 @@ export const content: LocalizedContent = {
         "Diseño sistemas resilientes, plataformas orientadas a datos y arquitectura cloud que de verdad escalan sin volverse frágiles.",
     },
     nav: {
-      home: "Inicio",
-      focus: "Enfoque",
-      projects: "Proyectos",
-      personal: "Labs",
-      stack: "Stack",
+      spoor: "Spoor",
+      forge: "Hash Forge",
+      projects: "Clientes",
       experience: "Experiencia",
       contact: "Contacto",
       menu: "Menú",
     },
     hero: {
-      badge: "Abierto a roles backend senior",
-      eyebrow: "Portfolio / Ingeniería de software senior",
       name: "Zozimo Fernández",
-      title: "Sistemas backend diseñados para sobrevivir producción.",
-      titleAccent: "sobrevivir producción",
+      lead: "Diseño sistemas distribuidos, pipelines de datos e infraestructura en la nube. Cuando una herramienta no me convence, escribo la mía.",
       card: {
-        title: "Disponibilidad",
-        statusLabel: "Estado",
-        statusValue: "Disponible",
-        roleLabel: "Rol",
         roleValue: "Ingeniero de Software Senior",
-        locationLabel: "Ubicación",
         locationValue: "Villahermosa, MX · Remoto",
-        emailLabel: "Email",
-        downloadCv: "Descargar CV (PDF)",
       },
       subtitle:
         "Ingeniero de Software Senior enfocado en sistemas distribuidos y event-driven, Python, .NET, data engineering y arquitectura cloud. Entrego software de producción con fundamentos sólidos y límites claros.",
-      availability: "Disponible para ingeniería senior, arquitectura backend y consultoría de alto impacto.",
-      location: "Desde Villahermosa, México, colaborando con equipos internacionales.",
-      cta1: "Explorar trabajo seleccionado",
-      cta2: "GitHub",
+      cta1: "Ver mi trabajo",
       cta3: "Descargar CV",
-      stats: {
-        years: "Años construyendo",
-        projects: "Engagements entregados",
-        industries: "Industrias",
-      },
-      commandLabel: "accesos por terminal",
-      terminalHint: "Presiona Ctrl/Cmd + K para abrir el modo terminal",
+      terminalHint: "Presiona Ctrl/Cmd + K para abrir la terminal",
+      faceCaption: "Este soy yo, dibujado con puntos. Pasa el cursor por encima.",
+      codeCaption:
+        "Este es el código de Spoor, mi buscador para agentes de IA: 638 funciones y 1,464 llamadas reales. Gíralo o señala un punto.",
+      showFace: "Ver mi cara",
+      showCode: "Ver mi código",
+      pause: "Pausar la animación",
+      play: "Reanudar la animación",
+      faceLabel: "Retrato de Zozimo Fernández dibujado con puntos de colores",
+      codeLabel: "Grafo de llamadas de Spoor en 3D: cada punto es una función y cada línea, una llamada",
     },
-    sectionLabels: {
-      focus: "Dónde genero más leverage",
-      projects: "Trabajo con clientes",
-      personalProjects: "Open source",
-      techStack: "Stack técnico",
-      experience: "Trayectoria",
-      contact: "Abramos conversación",
-    },
-    focus: {
-      title: "Sistemas, datos y delivery con criterio de ingeniería.",
-      intro:
-        "Normalmente trabajo donde arquitectura, ejecución y performance importan al mismo tiempo. Mi terreno favorito es convertir requisitos confusos en sistemas estables que el equipo puede extender sin miedo.",
-      areas: [
+    spoor: {
+      title: "Spoor busca código para agentes de IA sin gastarles el contexto",
+      body: "Aquí está su propio código, ordenado por módulo. En Django, con 7,109 archivos, encuentra una clase en 3 ms donde ripgrep tarda 198, y devuelve solo lo que cabe en el presupuesto de tokens del agente.",
+      searchLabel: "Busca entre sus funciones",
+      suggestionsLabel: "Búsquedas sugeridas",
+      matchOne: "función coincide",
+      matchMany: "funciones coinciden",
+      matchNone: "Ninguna función coincide. Prueba con graph o parse.",
+      site: "Abrir getspoor.dev",
+      source: "Leer el código",
+      shotAlt: "Portada de getspoor.dev, con el titular “Code search your agent can afford”",
+      facts: "Versión 0.9, todavía en pre-alpha. Un solo binario escrito en Blood, con licencia MIT, servidor MCP y hooks nativos para 11 agentes.",
+      droppedTitle: "Tres cosas que saqué de Spoor",
+      droppedIntro:
+        "Cualquiera puede listar lo que construyó. Yo aprendo más de lo que un proyecto dejó atrás, así que guardo por escrito cada decisión.",
+      dropped: [
         {
-          title: "Sistemas Distribuidos y Arquitectura",
-          description:
-            "Límites de servicios, tolerancia a fallos, mantenibilidad a largo plazo y diseño backend que aguanta tráfico real en lugar de solo sobrevivir al demo.",
+          what: "SQLite",
+          why: "Con él, y revisando todos los archivos en cada consulta, una búsqueda tardaba entre 166 y 639 ms.",
+          instead: "Escribí un índice binario que se lee directo de memoria. En Django, hoy las búsquedas tardan de 3 a 10 ms.",
         },
         {
-          title: "Ingeniería de Datos",
-          description:
-            "Diseño de pipelines y procesos batch con Python, PySpark y AWS Glue para ingesta, transformación y reporting sobre volúmenes altos de datos.",
+          what: "Los hooks que deciden",
+          why: "Un aviso de Spoor aprobaba justo el comando del que advertía: un rm se ejecutó sin preguntar.",
+          instead: "Ahora los hooks informan al agente y nunca dan permiso.",
         },
         {
-          title: "Entrega en la Nube",
-          description:
-            "Infraestructura en AWS, despliegues con Docker y decisiones operativas pragmáticas que mejoran confiabilidad sin convertir el stack en teatro.",
+          what: "El freno de fin de turno",
+          why: "Iba a detener al agente que dejara referencias rotas. Antes de construirlo, medí el problema en 60 tareas.",
+          instead: "Ninguna dejó una referencia rota en el código, así que no lo construí.",
         },
       ],
     },
     projects: {
-      title: "Trabajo seleccionado con clientes",
+      title: "Sistemas que construyo para otros",
       intro:
-        "Una muestra del tipo de sistemas que disfruto construir: operacionalmente exigentes, críticos para negocio y pensados para sostenerse después del primer release.",
+        "Son de mis clientes, así que van sin nombres ni capturas. La forma de cada sistema es real.",
+      before: "Antes",
+      after: "Django en EKS",
       items: [
         {
-          title: "Plataforma Advanta Health",
-          category: ".NET / Plataforma Healthcare",
+          title: "Plataforma de salud multi-tenant",
+          category: "Arquitectura y backend",
           description:
-            "Plataforma empresarial de salud compuesta por múltiples servicios en C# y ASP.NET, con interfaces modernas en Blazor e infraestructura Windows respaldada por SQL Server.",
-          metrics: [
-            { label: "Microservicios", value: "12+" },
-            { label: "Stack base", value: ".NET/C#" },
-            { label: "Infra", value: "Windows" },
-          ],
-          stack: [
-            "C#",
-            "ASP.NET Core",
-            "Blazor",
-            "SQL Server",
-            "Windows Server",
-          ],
+            "Servicios en C# y FastAPI detrás de un gateway YARP que comprueba quién llama y para qué cliente. PostgreSQL y SQL Server mantienen separados los datos de cada uno.",
+          stack: ["C#", "ASP.NET Core", "FastAPI", "YARP", "Blazor", "SQL Server", "PostgreSQL", "Windows Server"],
         },
         {
-          title: "Backend Wag Hotels",
-          category: "Python / Backend de Plataforma",
+          title: "Backend para plataforma de hospitalidad",
+          category: "Migración a Kubernetes",
           description:
-            "Servicios escalables en Django para operación hotelera, acompañados de infraestructura AWS, manejo de datos en MySQL y delivery con Docker entre entornos.",
-          metrics: [
-            { label: "Framework", value: "Django" },
-            { label: "Datos", value: "MySQL" },
-            { label: "Cloud", value: "AWS" },
-          ],
-          stack: ["Python", "Django", "MySQL", "Docker", "AWS"],
+            "Un año moviendo servicios Django de infraestructura heredada a contenedores en AWS EKS, donde escalan y se recuperan solos.",
+          stack: ["Python", "Django", "MySQL", "Docker", "AWS EKS"],
         },
         {
-          title: "Pipeline de Datos Bob Finance",
-          category: "Data Engineering / ETL",
+          title: "Pipeline de datos financieros",
+          category: "Ingeniería de datos",
           description:
-            "Pipelines ETL de alto volumen en AWS Glue usando Python y PySpark para procesar fuentes parquet y CSV con transforms optimizados y mejor throughput operativo.",
-          metrics: [
-            { label: "Plataforma", value: "AWS Glue" },
-            { label: "Motor", value: "PySpark" },
-            { label: "Formatos", value: "Parquet/CSV" },
-          ],
-          stack: ["Python", "PySpark", "AWS Glue", "Parquet", "ETL"],
+            "ETL de alto volumen: archivos Parquet y CSV de todas las formas en S3, puestos en orden con PySpark sobre AWS Glue.",
+          stack: ["Python", "PySpark", "AWS Glue", "AWS S3"],
         },
       ],
     },
     personalProjects: {
-      title: "Open source y apuestas personales",
-      intro:
-        "También me gusta construir herramientas pequeñas y filosas. Casi siempre backend-first, con buen ojo para seguridad y diseñadas para que otros ingenieros quieran usarlas.",
+      title: "Hash Forge: once algoritmos, cero dependencias",
       items: [
+        {
+          title: "Spoor",
+          category: "Buscador de código para agentes de IA",
+          url: "getspoor.dev",
+          description:
+            "Buscador y grafo de código para agentes de IA: un solo binario escrito en Blood, con servidor MCP e integraciones para 11 agentes. En Django (7,109 archivos) encuentra una clase en 3 ms (ripgrep: 198 ms) y limita cada respuesta a un presupuesto de tokens. MIT, en pre-alpha.",
+          stack: ["Blood", "MCP", "Índice de trigramas", "mmap", "Grafo de código"],
+          liveStats: { github: "Zozi96/spoor" },
+        },
         {
           title: "hash-forge",
           category: "Librería Python Open Source",
+          url: "github.com/Zozi96/hash-forge",
           description:
-            "Toolkit ligero de hashing en Python con más de diez algoritmos seguros, soporte async, patrón builder, operaciones batch y una ergonomía de configuración bien resuelta.",
-          metrics: [
-            { label: "Algoritmos", value: "10+" },
-            { label: "Versión", value: "—", live: "pypi_version" },
-            { label: "Estrellas", value: "—", live: "github_stars" },
-          ],
-          stack: ["Python", "asyncio", "bcrypt", "Argon2", "PBKDF2"],
+            "Un solo manager para once algoritmos de hashing en Python, sobre un núcleo nativo en Rust y sin dependencias en runtime. Cubre uso síncrono, async y por lotes, exige mínimos seguros y avisa qué hashes guardados conviene actualizar.",
+          stack: ["Python", "Rust", "asyncio", "bcrypt", "Argon2", "PBKDF2"],
           liveStats: { pypi: "hash-forge", github: "Zozi96/hash-forge" },
         },
       ],
+      demo: {
+        inputLabel: "Cambia una letra y mira cuántos puntos se mueven",
+        outputLabel: "Hash guardado",
+        changed: "de 256 bits cambiaron con tu última edición",
+        idle: "256 bits, un punto por bit",
+        note: "Es un hash PBKDF2-SHA256 real, en el formato que guarda Hash Forge, calculado en tu navegador. Lo que escribes no sale de esta página.",
+        copy: "Copiar",
+        copied: "Copiado",
+      },
     },
     techStack: {
-      title: "Herramientas que sí confío en producción",
-      intro:
-        "Las herramientas a las que recurro cuando la calidad de entrega, el comportamiento en runtime y la mantenibilidad importan.",
       categories: [
         {
           name: "Lenguajes",
@@ -807,14 +799,21 @@ export const content: LocalizedContent = {
       ],
     },
     experience: {
-      title: "Trayectoria entre plataforma, producto y datos.",
+      title: "Mi carrera también es un grafo",
       intro:
-        "La mayor parte de mi trabajo vive detrás de productos de los que la gente depende. Eso obliga a que las decisiones de arquitectura sean prácticas, medibles y mantenibles por el siguiente ingeniero que toque el sistema.",
+        "Abre un puesto para encender sus herramientas, o elige una herramienta para ver dónde la usé.",
+      toolsLabel: "Herramientas",
+      groups: ["Lenguajes", "Frameworks y librerías", "Datos", "Nube y entrega", "Identidad y observabilidad"],
+      toolCount: "herramientas",
+      alsoLabel: "También trabajo con",
       roles: [
         {
           title: "Ingeniero de Software Senior",
           company: "ArkusNexus",
           period: "Marzo 2023 – Presente",
+          start: "2023-03",
+          end: null,
+          summary: "Lidero la arquitectura de una plataforma de salud multi-tenant. También llevé servicios a Kubernetes y construí pipelines con PySpark.",
           description: [
             "Lidero la arquitectura de servicios distribuidos para una plataforma de salud multi-tenant (ASP.NET Core + FastAPI async): diseñé un API gateway con YARP y autorización JWT provider-agnostic — validación multi-audiencia, claims de tenant/realm y client-credentials M2M — unificando la autenticación entre las APIs de miembros.",
             "Construí microservicios event-driven que consumen streams de eventos de segmentos y geofences, con row-level security en PostgreSQL y SQL Server para aislamiento de tenants en un modelo multi-tenant híbrido.",
@@ -846,6 +845,9 @@ export const content: LocalizedContent = {
           title: "Líder Técnico Backend (Freelance)",
           company: "FlowSiti",
           period: "Diciembre 2024 – Diciembre 2025",
+          start: "2024-12",
+          end: "2025-12",
+          summary: "Lideré un equipo distribuido que entregó servicios async en FastAPI, con acceso por OAuth/OIDC y colas en Celery.",
           description: [
             "Lideré un equipo distribuido construyendo microservicios async en FastAPI (integración con Salesforce, notificaciones, validación de esquemas) con diseño REST limpio, inyección de dependencias y cobertura con pytest — todo distribuido como contenedores Docker.",
             "Implementé autenticación OAuth 2.0/OIDC + JWT provider-agnostic por diseño: discovery con openid-client contra AWS Cognito y verificación de claims con jose, autorizando únicamente con base en claims JWT.",
@@ -876,8 +878,11 @@ export const content: LocalizedContent = {
           title: "Desarrollador Python",
           company: "Adinfi",
           period: "Abril 2022 - Marzo 2023",
+          start: "2022-04",
+          end: "2023-03",
+          summary: "Construí el backend de una plataforma web con Django REST Framework y la base de datos que procesa sus facturas.",
           description: [
-            "Construí el backend principal de ADContent con Django REST Framework — diseño de APIs REST con autenticación JWT y estructura de servicios mantenible, consumido por un frontend en Angular.",
+            "Construí el backend principal de una plataforma web con Django REST Framework — diseño de APIs REST con autenticación JWT y estructura de servicios mantenible, consumido por un frontend en Angular.",
             "Diseñé una arquitectura relacional dedicada para procesamiento de facturas sobre MySQL y SQL Server, separando responsabilidades para preservar escalabilidad a largo plazo.",
             "Mejoré la respuesta general del sistema con estrategia de índices y query tuning en entornos de alto tráfico.",
             "Impulsé la adopción de Docker y docker-compose y desplegué cargas containerizadas en AWS ECS con S3 para almacenamiento de objetos, estandarizando entornos locales y flujos de despliegue.",
@@ -898,6 +903,9 @@ export const content: LocalizedContent = {
           title: "Ingeniero Python (Líder Técnico)",
           company: "mediQó",
           period: "Diciembre 2021 - Mayo 2023",
+          start: "2021-12",
+          end: "2023-05",
+          summary: "Dirigí la parte técnica de un producto de salud, con búsqueda geoespacial de proveedores sobre PostGIS.",
           description: [
             "Lideré la dirección técnica de un producto HealthTech en Django y Django REST Framework, equilibrando entrega de roadmap con calidad de plataforma.",
             "Implementé matching geoespacial de proveedores y experiencias basadas en ubicación con PostGIS sobre PostgreSQL y Google Maps.",
@@ -922,8 +930,11 @@ export const content: LocalizedContent = {
           title: "Desarrollador Python",
           company: "XID - Digital Services",
           period: "Junio 2021 - Diciembre 2021",
+          start: "2021-06",
+          end: "2021-12",
+          summary: "Desarrollé servicios del motor de reservas de una cadena de resorts, con Flask y MySQL.",
           description: [
-            "Desarrollé servicios del booking engine para Palace Resorts con APIs REST en Flask, SQLAlchemy y MySQL, y patrones backend de alta disponibilidad.",
+            "Desarrollé servicios del booking engine para una cadena de resorts con APIs REST en Flask, SQLAlchemy y MySQL, y patrones backend de alta disponibilidad.",
             "Refactoricé código legacy para mejorar mantenibilidad y reducir fricción operativa.",
             "Colaboré en APIs complejas de reservaciones con equipos multifuncionales.",
             "Containericé los servicios con Docker y los ejecuté en AWS, fortaleciendo la estabilidad de la plataforma con pruebas de integración y manejo de errores más seguro.",
@@ -941,6 +952,9 @@ export const content: LocalizedContent = {
           title: "Desarrollador de Software",
           company: "Binary Systems",
           period: "Agosto 2020 - Julio 2021",
+          start: "2020-08",
+          end: "2021-07",
+          summary: "Construí un CRM inmobiliario con Django y PostgreSQL, y resolví sus incidencias en producción.",
           description: [
             "Construí un CRM personalizado para flujos inmobiliarios con templates de Django, Bootstrap y jQuery sobre PostgreSQL.",
             "Resolví incidencias en producción y entregué mejoras iterativas atadas al trabajo real de operación, incluyendo reportes operativos.",
@@ -969,25 +983,18 @@ export const content: LocalizedContent = {
       ],
     },
     contact: {
-      title: "Construyamos algo que sí sobreviva producción.",
+      title: "¿Qué sistema te está quitando el sueño?",
       intro:
-        "Si necesitas arquitectura backend, sistemas intensivos en datos o un ingeniero senior que se mueva rápido y mantenga el sistema limpio, hablemos.",
-      sideTitle: "En qué puedo ayudar",
-      sideDescription:
-        "Trabajo backend senior, revisiones de arquitectura, entrega cloud, liderazgo técnico y consultoría selectiva para equipos que sí valoran la calidad.",
-      sideAvailability: "Normalmente respondo en menos de 24 horas a consultas serias.",
-      sideEmailLabel: "Email directo",
-      sideLocationLabel: "Ubicación",
-      nameLabel: "Nombre completo",
-      emailLabel: "Email de trabajo o personal",
+        "Estoy abierto a roles de ingeniería de software senior y a proyectos donde la arquitectura importe. Cuéntame qué necesitas resolver.",
+      sideAvailability: "Normalmente respondo en menos de 24 horas.",
       typeLabel: "Tipo de consulta",
       subjectLabel: "Asunto",
       messageLabel: "Mensaje",
-      sendButton: "Enviar mensaje",
-      sending: "Enviando...",
-      success: "Mensaje enviado correctamente.",
-      error: "No se pudo enviar el mensaje. Inténtalo de nuevo.",
-      selectPlaceholder: "Elige un tipo de consulta",
+      openGmail: "Abrir en Gmail",
+      openMailApp: "Usar otra app de correo",
+      writeEmail: "Escribir el correo",
+      hint: "El correo se abre listo para enviar y la respuesta te llega a tu propia bandeja.",
+      drafted: "Tu borrador está listo: revísalo y envíalo. Si no se abrió nada, escribe a",
       subjectPlaceholder: "Un encabezado corto ayuda bastante",
       messagePlaceholder: "Cuéntame un poco del contexto, restricciones y qué necesitas resolver.",
       types: {
@@ -996,12 +1003,23 @@ export const content: LocalizedContent = {
         consultancy: "Consultoría / revisión de arquitectura",
         other: "Otro",
       },
+      errors: {
+        required: "Este campo es obligatorio.",
+        tooShort: "Escribe al menos 20 caracteres para darme contexto.",
+        tooLong: "Usa menos de 1000 caracteres.",
+      },
+    },
+    ui: {
+      skip: "Saltar al contenido principal",
+      openTerminal: "Abrir terminal",
+      closeTerminal: "Cerrar terminal",
+      switchLanguage: "Switch to English",
+      toDark: "Cambiar a tema oscuro",
+      toLight: "Cambiar a tema claro",
+      primaryNav: "Principal",
     },
     footer: {
-      contact: "Contacto",
-      description: "Arquitectura backend, entrega cloud y software que mantiene su forma bajo carga real.",
-      navigation: "Navegación",
-      signature: "Trazado, construido y publicado por Zozimo Fernández.",
+      description: "Software que mantiene su forma bajo carga real.",
       illustratedCv: "CV detallado (PDF)",
       email: "zozi.fer96@gmail.com",
       github: "github.com/Zozi96",

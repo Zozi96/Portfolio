@@ -1,6 +1,5 @@
 import { useContext } from 'react';
 import { ServicesContext } from './ServiceContext';
-import type { IEmailService } from '../services/email/email.service.interface';
 import type { IAnalyticsService } from '../services/analytics/analytics.service.interface';
 import type { IStorageRepository } from '../services/storage/storage.repository.interface';
 
@@ -8,7 +7,6 @@ import type { IStorageRepository } from '../services/storage/storage.repository.
  * Services Context Type
  */
 export interface ServicesContextType {
-  email: IEmailService;
   analytics: IAnalyticsService;
   storage: IStorageRepository;
   isReady: boolean;
@@ -26,15 +24,6 @@ export function useServices(): ServicesContextType {
   }
 
   return context;
-}
-
-/**
- * Hook to access Email Service
- * @throws Error if used outside ServiceProvider
- */
-export function useEmailService(): IEmailService {
-  const { email } = useServices();
-  return email;
 }
 
 /**

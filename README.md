@@ -11,12 +11,13 @@ A modern, responsive portfolio website built for showcasing expertise in full-st
 
 ## 🌟 Features
 
-- **🎨 Modern Design System**: Professional color palette optimized for both light and dark modes with WCAG AA accessibility compliance
+- **🎨 Modern Design System**: Petrol palette with dark (default) and light themes, defined as CSS variables in `src/index.css`
 - **🌍 Internationalization**: Built-in multi-language support (English/Spanish) with context-based translation system
 - **🌓 Theme Switching**: Seamless dark/light mode toggle with persistent user preferences
 - **⚡ Performance Optimized**: Built with Vite for lightning-fast development and optimized production builds
 - **📱 Fully Responsive**: Mobile-first design that works beautifully on all devices
-- **✨ Smooth Animations**: Powered by Framer Motion for professional micro-interactions
+- **🕸️ Call Graph Hero**: A dot portrait that dissolves into the real call graph of [Spoor](https://getspoor.dev/), with function search (`src/components/graph`)
+- **🧭 Career Graph**: Roles and tools connected by lines, built from `src/data/content.ts` and `src/data/career.ts`
 - **♿ Accessible**: WCAG compliant with proper semantic HTML and ARIA attributes
 - **🎯 SEO Ready**: Optimized meta tags and semantic structure
 
@@ -31,7 +32,6 @@ A modern, responsive portfolio website built for showcasing expertise in full-st
 
 ### Styling & UI
 - **TailwindCSS 4** - Utility-first CSS framework with custom design system
-- **Framer Motion 12** - Production-ready animation library
 - **Lucide React** - Beautiful, consistent icon set
 - **clsx + tailwind-merge** - Efficient className management
 
@@ -47,7 +47,8 @@ A modern, responsive portfolio website built for showcasing expertise in full-st
 ```
 Portfolio/
 ├── public/
-│   └── favicon.png          # Site favicon
+│   ├── favicon.svg          # Site icon; the .ico and .png files are exports of it
+│   └── CNAME                # Custom domain for GitHub Pages
 ├── src/
 │   ├── assets/              # Static assets (images, fonts)
 │   ├── components/
@@ -60,14 +61,28 @@ Portfolio/
 │   ├── App.tsx              # Main application component
 │   ├── main.tsx             # Application entry point
 │   └── index.css            # Global styles and Tailwind imports
-├── DESIGN_SYSTEM.md         # Comprehensive design system documentation
-├── IMPLEMENTATION_GUIDE.md  # Implementation details and guides
-├── VISUAL_ANALYSIS.md       # Visual design analysis and decisions
 ├── vite.config.ts           # Vite configuration
 ├── tailwind.config.js       # Tailwind CSS configuration
 ├── tsconfig.json            # TypeScript configuration
 └── package.json             # Project dependencies and scripts
 ```
+
+---
+
+## 🕸️ Regenerating the graph and the portrait
+
+Both are plain JSON files in `src/data`, so the site never reads Spoor or the photo at runtime.
+
+```bash
+# Call graph, from a local checkout of Spoor
+node scripts/generate-graph.mjs ../spoor
+
+# Portrait, from a photo against a plain grey wall (macOS `sips` crops it square and converts it to BMP)
+sips -s format bmp -c 1086 1086 --cropOffset 165 0 photo.png --out photo.bmp
+node scripts/generate-portrait.mjs photo.bmp
+```
+
+After regenerating the graph, update the numbers quoted in `hero.codeCaption` (`src/data/content.ts`); a test fails until they match.
 
 ---
 
@@ -121,22 +136,18 @@ This project uses environment variables for configuration. Set up your environme
 
 2. **Update the values in `.env.development`:**
    ```env
-   VITE_API_URL=http://127.0.0.1:8000
-   VITE_API_KEY=your_dev_api_key
-   VITE_USE_MOCK_SERVICES=true
    VITE_ENABLE_DEBUG_MODE=true
    ```
 
 3. **For production, create `.env.production`:**
    ```env
-   VITE_API_URL=https://api.production.com
-   VITE_API_KEY=your_production_api_key
-   VITE_USE_MOCK_SERVICES=false
    VITE_ENABLE_ANALYTICS=true
    VITE_GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
    ```
 
-**⚠️ Security Note:** Never commit `.env` files containing real API keys to version control!
+**⚠️ Security Note:** every `VITE_` variable is compiled into the public bundle, so never put secrets in them.
+
+The contact form has no backend: it opens a prefilled draft in Gmail or the visitor's mail app (`src/lib/contactEmail.ts`).
 
 ---
 
@@ -144,10 +155,12 @@ This project uses environment variables for configuration. Set up your environme
 
 ### Theme Configuration
 
-The design system is built on a professional color palette defined in `DESIGN_SYSTEM.md`. Key theme colors:
+Every color is a CSS variable in `src/index.css`. Dark is the default. The light theme only changes the middle of the page: anything with the `.night` class (header, hero, contact, footer) keeps the petrol surface.
 
-- **Light Mode**: Zinc-based neutrals with Indigo accent (#4F46E5)
-- **Dark Mode**: Deep Zinc backgrounds with luminous Indigo (#6366F1)
+- `--bg`, `--surface`, `--line`: surfaces and borders
+- `--ink`, `--ink-2`: headings and text
+- `--h0` to `--h5`: the six hues of the graphs; `data-hue` picks one
+- Canvas colors live in `src/components/graph/palette.ts`
 
 Theme switching is handled via React Context in `src/context/ThemeContext.tsx`.
 
@@ -265,18 +278,14 @@ VITE_GITHUB_USERNAME=YourUsername
 
 ## 🎯 Design System
 
-This portfolio implements a comprehensive design system documented in `DESIGN_SYSTEM.md`:
+Everything is a graph: the hero, the client systems and the career section share the same dots and lines.
 
-- **Color Palette**: Professional Indigo accent with Zinc neutrals
-- **Typography**: System font stack optimized for readability
-- **Spacing**: Consistent 8px grid system
-- **Components**: Reusable UI components with variants
-- **Accessibility**: WCAG AA compliant color contrasts
-
-For detailed information, see:
-- [DESIGN_SYSTEM.md](./DESIGN_SYSTEM.md) - Complete color palette and design tokens
-- [VISUAL_ANALYSIS.md](./VISUAL_ANALYSIS.md) - Visual design decisions and analysis
-- [IMPLEMENTATION_GUIDE.md](./IMPLEMENTATION_GUIDE.md) - Implementation details
+- **Hero stage** (`src/sections/SpoorStage.tsx`): one canvas shows the portrait, Spoor's call graph as a cloud, and the same functions sorted by module on scroll
+- **Function search** (`src/components/graph/model.ts`): a small trigram index, tested against a full scan
+- **Client systems** (`src/data/systems.ts`): one drawing per entry in `projects.items`
+- **Career graph** (`src/data/career.ts`): connects roles to tools; tools outside every role are listed apart
+- **Typography**: Red Hat Display for headings, Red Hat Text for everything else, both self-hosted
+- **Styles**: tokens in `src/index.css`, components in `src/styles/site.css`
 
 ---
 

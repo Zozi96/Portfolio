@@ -1,8 +1,10 @@
 import { useState, useEffect, useRef } from "react";
-import { X, Terminal as TerminalIcon } from "lucide-react";
+import { X } from "lucide-react";
 import { useLanguage } from "../../context/LanguageContext";
 import { useTheme } from "../../context/ThemeContext";
+import { content } from "../../data/content";
 import { downloadCvFile } from "../../lib/cvDownload";
+import { searchFunctions } from "../graph/model";
 
 interface TerminalLine {
   type: "command" | "output" | "error";
@@ -16,12 +18,11 @@ interface TerminalProps {
 
 const NAVIGABLE_SECTIONS: Record<string, string> = {
   home: "home",
+  spoor: "spoor",
+  "hash forge": "hash-forge",
+  "hash-forge": "hash-forge",
   projects: "projects",
-  "personal projects": "personal-projects",
-  "personal-projects": "personal-projects",
-  techstack: "tech-stack",
-  "tech-stack": "tech-stack",
-  tech: "tech-stack",
+  stack: "experience",
   experience: "experience",
   contact: "contact",
 };
@@ -37,7 +38,7 @@ function scrollToSection(sectionId: string): boolean {
 
 export function Terminal({ isOpen, onClose }: TerminalProps) {
   const [history, setHistory] = useState<TerminalLine[]>([
-    { type: "output", content: "Welcome to Zozbit Terminal v1.0.0" },
+    { type: "output", content: "Welcome to the zozi.dev terminal" },
     { type: "output", content: "Type 'help' to see available commands" },
     { type: "output", content: "" },
   ]);
@@ -45,19 +46,31 @@ export function Terminal({ isOpen, onClose }: TerminalProps) {
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
-  const historyEndRef = useRef<HTMLDivElement>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
   const { t, locale } = useLanguage();
   const { theme, setTheme, toggleTheme } = useTheme();
 
   useEffect(() => {
-    if (isOpen && inputRef.current) {
-      inputRef.current.focus();
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (isOpen && !dialog.open) {
+      dialog.showModal();
+      inputRef.current?.focus();
+    } else if (!isOpen && dialog.open) {
+      dialog.close();
     }
   }, [isOpen]);
 
   useEffect(() => {
-    historyEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
   }, [history]);
+
+  const print = (lines: string[]) =>
+    setHistory((prev) => [
+      ...prev,
+      ...lines.map((line): TerminalLine => ({ type: "output", content: line })),
+    ]);
 
   const executeCommand = (cmd: string) => {
     const trimmedCmd = cmd.trim().toLowerCase();
@@ -79,6 +92,7 @@ export function Terminal({ isOpen, onClose }: TerminalProps) {
           { type: "output", content: "  skills --json     - Export skills as JSON" },
           { type: "output", content: "  experience        - Show work experience" },
           { type: "output", content: "  projects          - List client projects" },
+          { type: "output", content: "  spoor <text>      - Search the functions of Spoor" },
           { type: "output", content: "  social            - Show social links" },
           { type: "output", content: "  whoami            - Print effective userid" },
           { type: "output", content: "  go to <section>   - Navigate to a section" },
@@ -95,7 +109,7 @@ export function Terminal({ isOpen, onClose }: TerminalProps) {
           ...prev,
           { type: "output", content: "" },
           { type: "output", content: t("hero.name") },
-          { type: "output", content: t("hero.title") },
+          { type: "output", content: t("hero.card.roleValue") },
           { type: "output", content: "" },
           { type: "output", content: t("hero.subtitle") },
           { type: "output", content: "" },
@@ -114,121 +128,58 @@ export function Terminal({ isOpen, onClose }: TerminalProps) {
         ]);
         break;
 
-      case "skills":
-        if (args.includes("--json")) {
-          const skillsData = {
-            languages: ["Python", "C#", "TypeScript", "JavaScript", "SQL"],
-            frameworks: [
-              "Django",
-              "FastAPI",
-              "Litestar",
-              "Flask",
-              "ASP.NET Core",
-              "Blazor",
-            ],
-            databases: [
-              "PostgreSQL",
-              "MySQL",
-              "SQL Server",
-              "MongoDB",
-              "PostGIS",
-            ],
-            cloud: ["AWS (Glue, EC2, RDS)", "Docker", "Git", "Windows Server"],
-          };
-          setHistory((prev) => [
-            ...prev,
-            { type: "output", content: "" },
-            { type: "output", content: JSON.stringify(skillsData, null, 2) },
-            { type: "output", content: "" },
-          ]);
-        } else {
-          setHistory((prev) => [
-            ...prev,
-            { type: "output", content: "" },
-            { type: "output", content: "Technical Skills:" },
-            { type: "output", content: "" },
-            { type: "output", content: "Languages:" },
-            { type: "output", content: "  Python, C#, TypeScript, JavaScript, SQL" },
-            { type: "output", content: "" },
-            { type: "output", content: "Frameworks:" },
-            {
-              type: "output",
-              content: "  Django, FastAPI, Litestar, Flask, ASP.NET Core, Blazor",
-            },
-            { type: "output", content: "" },
-            { type: "output", content: "Databases:" },
-            {
-              type: "output",
-              content: "  PostgreSQL, MySQL, SQL Server, MongoDB, PostGIS",
-            },
-            { type: "output", content: "" },
-            { type: "output", content: "Cloud & DevOps:" },
-            {
-              type: "output",
-              content: "  AWS (Glue, EC2, RDS), Docker, Git, Windows Server",
-            },
-            { type: "output", content: "" },
-            { type: "output", content: "Tip: Use 'skills --json' for JSON format" },
-            { type: "output", content: "" },
-          ]);
-        }
+      case "skills": {
+        const { categories } = content[locale].techStack;
+        const lines = args.includes("--json")
+          ? JSON.stringify(
+              Object.fromEntries(categories.map(({ name, items }) => [name, items])),
+              null,
+              2,
+            ).split("\n")
+          : categories.flatMap(({ name, items }) => [`${name}:`, `  ${items.join(", ")}`, ""]);
+        print(["", ...lines, ""]);
         break;
+      }
 
       case "experience":
-        setHistory((prev) => [
-          ...prev,
-          { type: "output", content: "" },
-          { type: "output", content: "Professional Experience:" },
-          { type: "output", content: "" },
-          {
-            type: "output",
-            content: "[2023-Present] Senior Software Engineer @ ArkusNexus",
-          },
-          { type: "output", content: "  • Advanta Health (C#, ASP.NET, Blazor)" },
-          { type: "output", content: "  • Bob Finance (Python, PySpark, AWS Glue)" },
-          { type: "output", content: "  • Wag Hotels (Django, AWS)" },
-          { type: "output", content: "" },
-          {
-            type: "output",
-            content: "[2022-2023] Python Developer @ Adinfi",
-          },
-          { type: "output", content: "  • ADContent platform (Django REST)" },
-          { type: "output", content: "" },
-          {
-            type: "output",
-            content: "[2021-2023] Python Engineer (Tech Lead) @ mediQó",
-          },
-          { type: "output", content: "  • HealthTech platform" },
-          { type: "output", content: "" },
+        print([
+          "",
+          ...content[locale].experience.roles.flatMap(({ title, company, period, tools }) => [
+            `[${period}] ${title} @ ${company}`,
+            `  ${tools.join(", ")}`,
+            "",
+          ]),
         ]);
         break;
 
       case "projects":
-        setHistory((prev) => [
-          ...prev,
-          { type: "output", content: "" },
-          { type: "output", content: "Client Projects:" },
-          { type: "output", content: "" },
-          { type: "output", content: "1. Advanta Health Platform" },
-          {
-            type: "output",
-            content: "   Tech: C#, ASP.NET Core, Blazor, SQL Server",
-          },
-          {
-            type: "output",
-            content: "   12+ microservices for healthcare management",
-          },
-          { type: "output", content: "" },
-          { type: "output", content: "2. Wag Hotels Backend" },
-          { type: "output", content: "   Tech: Django, MySQL, Docker, AWS" },
-          { type: "output", content: "   Scalable pet hotel management system" },
-          { type: "output", content: "" },
-          { type: "output", content: "3. Bob Finance Data Pipeline" },
-          { type: "output", content: "   Tech: Python, PySpark, AWS Glue" },
-          { type: "output", content: "   ETL pipelines for large-scale data" },
-          { type: "output", content: "" },
+        print([
+          "",
+          ...content[locale].projects.items.flatMap(({ title, category, stack }) => [
+            `${title} (${category})`,
+            `  ${stack.join(", ")}`,
+            "",
+          ]),
         ]);
         break;
+
+      case "spoor": {
+        const query = args.slice(1).join(" ");
+        if (!query) {
+          print(["Usage: spoor <text>, for example: spoor trigram", ""]);
+          break;
+        }
+        void import("../graph/spoor").then(({ graph, index }) => {
+          const hits = searchFunctions(index, query);
+          print([
+            `${hits.length} of ${graph.count} functions match "${query}"`,
+            ...hits.slice(0, 12).map((id) => `  ${graph.labels[id]}`),
+            ...(hits.length > 12 ? [`  and ${hits.length - 12} more`] : []),
+            "",
+          ]);
+        });
+        break;
+      }
 
       case "social":
         setHistory((prev) => [
@@ -296,13 +247,13 @@ export function Terminal({ isOpen, onClose }: TerminalProps) {
         }
         setHistory((prev) => [
           ...prev,
-          { type: "output", content: "⏳ Downloading CV…" },
+          { type: "output", content: "Downloading CV…" },
         ]);
         try {
           downloadCvFile(locale);
           setHistory((prev) => [
             ...prev,
-            { type: "output", content: "✅ CV downloaded successfully." },
+            { type: "output", content: "CV downloaded." },
             { type: "output", content: "" },
           ]);
         } catch (err: unknown) {
@@ -321,14 +272,14 @@ export function Terminal({ isOpen, onClose }: TerminalProps) {
           setTheme("dark");
           setHistory((prev) => [
             ...prev,
-            { type: "output", content: "🌙 Theme set to dark." },
+            { type: "output", content: "Theme set to dark." },
             { type: "output", content: "" },
           ]);
         } else if (mode === "light") {
           setTheme("light");
           setHistory((prev) => [
             ...prev,
-            { type: "output", content: "☀️ Theme set to light." },
+            { type: "output", content: "Theme set to light." },
             { type: "output", content: "" },
           ]);
         } else if (mode === "toggle") {
@@ -336,7 +287,7 @@ export function Terminal({ isOpen, onClose }: TerminalProps) {
           toggleTheme();
           setHistory((prev) => [
             ...prev,
-            { type: "output", content: `🔄 Theme toggled to ${nextTheme}.` },
+            { type: "output", content: `Theme toggled to ${nextTheme}.` },
             { type: "output", content: "" },
           ]);
         } else {
@@ -375,9 +326,7 @@ export function Terminal({ isOpen, onClose }: TerminalProps) {
   };
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") {
-      onClose();
-    } else if (e.key === "ArrowUp") {
+    if (e.key === "ArrowUp") {
       e.preventDefault();
       if (historyIndex < commandHistory.length - 1) {
         const nextIndex = historyIndex + 1;
@@ -397,64 +346,63 @@ export function Terminal({ isOpen, onClose }: TerminalProps) {
     }
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-md">
-      <div
-        className="w-full max-w-3xl h-[85vh] sm:h-[600px] max-h-[85vh] sm:max-h-none bg-[#12161E] rounded-xl shadow-[0_8px_32px_0_rgba(0,0,0,0.4)] border border-white/10 flex flex-col overflow-hidden"
-        onKeyDown={handleKeyDown}
-      >
-        <div className="flex items-center justify-between px-4 py-3 border-b border-white/10 bg-[#1A2029]">
-          <div className="flex items-center gap-2">
-            <TerminalIcon className="w-4 h-4 text-[#7C93FF]" />
-            <span className="text-sm font-mono text-zinc-300">
-              zozbit@portfolio:~
-            </span>
-          </div>
-          <button
-            onClick={onClose}
-            className="focus-ring inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
-            aria-label="Close terminal"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-
-        <div className="flex-1 overflow-y-auto p-4 font-mono text-sm">
-          {history.map((line, i) => (
-            <div
-              key={i}
-              className={
-                line.type === "command"
-                  ? "text-[#7C93FF] mb-1"
-                  : line.type === "error"
-                  ? "text-red-400 mb-1"
-                  : "text-zinc-300 mb-0.5"
-              }
-            >
-              {line.content}
-            </div>
-          ))}
-          <div ref={historyEndRef} />
-        </div>
-
-        <form onSubmit={handleSubmit} className="border-t border-white/10 p-4">
-          <div className="flex items-center gap-2">
-            <span className="text-[#7C93FF] font-mono text-sm">$</span>
-            <input
-              ref={inputRef}
-              type="text"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              className="flex-1 bg-transparent text-zinc-300 font-mono text-sm outline-none placeholder-zinc-600"
-              placeholder="Type a command... (try 'help')"
-              autoComplete="off"
-              spellCheck="false"
-            />
-          </div>
-        </form>
+    <dialog
+      ref={dialogRef}
+      className="terminal"
+      aria-label="Terminal"
+      onClose={onClose}
+      onClick={(event) => {
+        // The dialog itself is only hit when the click lands on its backdrop.
+        if (event.target === dialogRef.current) onClose();
+      }}
+    >
+      <div className="flex items-center justify-between border-b border-(--line) py-1 pr-1 pl-4">
+        <span>guest@zozi.dev:~</span>
+        <button
+          type="button"
+          onClick={onClose}
+          className="inline-flex h-11 w-11 items-center justify-center rounded-md hover:bg-(--surface)"
+          aria-label={t("ui.closeTerminal")}
+        >
+          <X className="h-5 w-5" aria-hidden="true" />
+        </button>
       </div>
-    </div>
+
+      <div ref={logRef} role="log" tabIndex={0} className="flex-1 overflow-y-auto p-4 wrap-anywhere">
+        {history.map((line, i) => (
+          <div
+            key={i}
+            className={`min-h-[1.55em] whitespace-pre-wrap ${
+              line.type === "command" ? "text-(--cream)" : line.type === "error" ? "text-(--error)" : ""
+            }`}
+          >
+            {line.content}
+          </div>
+        ))}
+      </div>
+
+      <form
+        onSubmit={handleSubmit}
+        className="flex items-center gap-2 border-t border-(--line) px-4 focus-within:border-(--cream)"
+      >
+        <span className="text-(--cream)" aria-hidden="true">
+          $
+        </span>
+        <input
+          ref={inputRef}
+          type="text"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+          onKeyDown={handleKeyDown}
+          className="h-13 min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-(--ink-2) sm:text-sm"
+          placeholder="help"
+          aria-label="Command"
+          autoComplete="off"
+          autoCapitalize="none"
+          spellCheck="false"
+        />
+      </form>
+    </dialog>
   );
 }

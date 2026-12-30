@@ -1,7 +1,4 @@
 import { appConfig } from '../config';
-import type { IEmailService } from '../services/email/email.service.interface';
-import { EmailService } from '../services/email/email.service';
-import { MockEmailService } from '../services/email/email.service.mock';
 import type { IAnalyticsService } from '../services/analytics/analytics.service.interface';
 import { MockAnalyticsService } from '../services/analytics/analytics.service';
 import { GoogleAnalyticsAdapter } from '../services/analytics/adapters/google-analytics.adapter';
@@ -13,26 +10,6 @@ import { LocalStorageRepository } from '../services/storage/local-storage.reposi
  * Creates service instances based on configuration and feature flags
  */
 export class ServiceFactory {
-  /**
-   * Create Email Service based on configuration
-   */
-  static createEmailService(): IEmailService {
-    const config = appConfig;
-    const emailConfig = {
-      apiUrl: config.api.url,
-      apiKey: config.api.key,
-      emailPath: config.api.emailPath,
-    };
-
-    if (config.features.useMockServices || !emailConfig.apiKey) {
-      console.log('🔧 Using MockEmailService');
-      return new MockEmailService(emailConfig);
-    }
-
-    console.log('🔧 Using EmailService');
-    return new EmailService(emailConfig);
-  }
-
   /**
    * Create Analytics Service based on configuration
    */

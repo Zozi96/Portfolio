@@ -13,15 +13,15 @@ interface ThemeContextType {
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 function getInitialTheme(): Theme {
-  if (typeof window === 'undefined') return 'light';
-  
+  if (typeof window === 'undefined') return 'dark';
+
   const stored = localStorage.getItem('theme') as Theme | null;
   if (stored && (stored === 'light' || stored === 'dark')) {
     return stored;
   }
 
-  // Light is the default look; users can opt into dark via the toggle.
-  return 'light';
+  // Dark is the default look; users can opt into light via the toggle.
+  return 'dark';
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -34,16 +34,6 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       root.classList.add('dark');
     } else {
       root.classList.remove('dark');
-    }
-
-    // Update theme-color meta tag to match the current theme background.
-    // Targets the <meta name="theme-color"> without a media attribute,
-    // which acts as the dynamic/JS-controlled override.
-    const themeColorMeta = document.querySelector<HTMLMetaElement>(
-      'meta[name="theme-color"]:not([media])'
-    );
-    if (themeColorMeta) {
-      themeColorMeta.content = theme === 'dark' ? '#12161E' : '#FBFBF9';
     }
 
     // Only persist when the user has explicitly set a preference; do not

@@ -15,7 +15,6 @@
     "@react-pdf/renderer": "^4.3.2",
     "@sentry/browser": "^10.39.0",
     "clsx": "^2.1.1",
-    "framer-motion": "^12.38.0",
     "lucide-react": "^0.563.0",
     "pako": "^2.1.0",
     "react": "^19.2.5",

@@ -1,37 +1,37 @@
-import { Code2, Database, Zap } from "lucide-react";
-import { Section, SectionHeader, Reveal } from "../components/ui/Section";
-import { ProjectCard } from "../components/ui/ProjectCard";
+import { useMemo } from "react";
+import { SystemGraph } from "../components/graph/SystemGraph";
+import { SectionHead } from "../components/ui/SectionHead";
 import { useLanguage } from "../context/LanguageContext";
-
-const categoryConfig = [
-  { icon: Code2, color: "text-accent-primary", bg: "bg-accent-soft" },
-  { icon: Database, color: "text-accent-primary", bg: "bg-accent-soft" },
-  { icon: Zap, color: "text-accent-primary", bg: "bg-accent-soft" },
-];
+import { content } from "../data/content";
+import { buildSystems } from "../data/systems";
 
 export function Projects() {
-  const { t } = useLanguage();
+  const { locale } = useLanguage();
+  const { projects } = content[locale];
+  const systems = useMemo(
+    () => buildSystems(projects.before, projects.after),
+    [projects.before, projects.after],
+  );
 
   return (
-    <Section id="projects">
-      <SectionHeader
-        eyebrow={t("sectionLabels.projects")}
-        title={t("projects.title")}
-        intro={t("projects.intro")}
-      />
-
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        {categoryConfig.map((config, index) => (
-          <Reveal
-            key={index}
-            delay={Math.min(index * 0.08, 0.24)}
-            className={index === 0 ? "lg:col-span-2" : ""}
-          >
-            <ProjectCard sectionKey="projects" index={index} config={config} />
-          </Reveal>
-        ))}
+    <section id="projects" className="band">
+      <div className="wrap">
+        <SectionHead title={projects.title} intro={projects.intro} />
+        <div className="projects">
+          {projects.items.map((project, index) => (
+            <article key={project.title} className="project">
+              <SystemGraph system={systems[index]} />
+              <div className="project-text">
+                <h3>{project.title}</h3>
+                <p className="project-kind">{project.category}</p>
+                <p>{project.description}</p>
+                <p className="project-stack">{project.stack.join(", ")}</p>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }
 

@@ -46,13 +46,13 @@ describe('Button Component', () => {
   it('should apply primary variant classes by default', () => {
     const { container } = render(<Button>Primary</Button>);
     const button = container.querySelector('button');
-    expect(button).toHaveClass('bg-accent-primary', 'text-white');
+    expect(button).toHaveClass('button-primary');
   });
 
   it('should apply secondary variant classes', () => {
     const { container } = render(<Button variant="secondary">Secondary</Button>);
     const button = container.querySelector('button');
-    expect(button).toHaveClass('bg-surface', 'text-text-primary');
+    expect(button).toHaveClass('button-secondary');
   });
 
   it('should apply custom className', () => {

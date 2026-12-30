@@ -28,13 +28,7 @@ export class AppConfig {
   private loadAndValidate(): EnvSchema {
     try {
       const env = {
-        // API Configuration
-        VITE_API_URL: import.meta.env.VITE_API_URL,
-        VITE_API_KEY: import.meta.env.VITE_API_KEY,
-        VITE_SEND_EMAIL_PATH: import.meta.env.VITE_SEND_EMAIL_PATH,
-
         // Feature Flags
-        VITE_USE_MOCK_SERVICES: import.meta.env.VITE_USE_MOCK_SERVICES,
         VITE_ENABLE_ANALYTICS: import.meta.env.VITE_ENABLE_ANALYTICS,
         VITE_ENABLE_DEBUG_MODE: import.meta.env.VITE_ENABLE_DEBUG_MODE,
 
@@ -76,23 +70,10 @@ export class AppConfig {
   }
 
   /**
-   * Get API configuration
-   */
-  public get api() {
-    return {
-      url: this.config.VITE_API_URL,
-      key: this.config.VITE_API_KEY,
-      emailPath: this.config.VITE_SEND_EMAIL_PATH,
-      fullEmailUrl: `${this.config.VITE_API_URL}${this.config.VITE_SEND_EMAIL_PATH}`,
-    };
-  }
-
-  /**
    * Get feature flags
    */
   public get features() {
     return {
-      useMockServices: this.config.VITE_USE_MOCK_SERVICES,
       enableAnalytics: this.config.VITE_ENABLE_ANALYTICS,
       debugMode: this.config.VITE_ENABLE_DEBUG_MODE,
     };
@@ -141,7 +122,6 @@ export class AppConfig {
   public debug(): void {
     if (this.config.VITE_ENABLE_DEBUG_MODE || this.config.MODE === 'development') {
       console.group('🔧 Application Configuration');
-      console.log('API:', this.api);
       console.log('Features:', this.features);
       console.log('Environment:', this.environment);
       console.log('Analytics:', this.analytics);

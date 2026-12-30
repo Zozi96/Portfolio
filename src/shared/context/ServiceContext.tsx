@@ -1,6 +1,5 @@
 import React, { createContext, useMemo } from 'react';
 import { initializeServices, diContainer } from '../di';
-import type { IEmailService } from '../services/email/email.service.interface';
 import type { IAnalyticsService } from '../services/analytics/analytics.service.interface';
 import type { IStorageRepository } from '../services/storage/storage.repository.interface';
 
@@ -8,7 +7,6 @@ import type { IStorageRepository } from '../services/storage/storage.repository.
  * Services Context Type
  */
 interface ServicesContextType {
-  email: IEmailService;
   analytics: IAnalyticsService;
   storage: IStorageRepository;
   isReady: boolean;
@@ -39,11 +37,10 @@ export function ServiceProvider({ children }: ServiceProviderProps) {
       initializeServices();
 
       // Get service instances
-      const email = diContainer.getEmailService();
       const analytics = diContainer.getAnalyticsService();
       const storage = diContainer.getStorageRepository();
 
-      return { email, analytics, storage, isReady: true };
+      return { analytics, storage, isReady: true };
     } catch (error) {
       console.error('Failed to initialize services:', error);
       return null;

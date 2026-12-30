@@ -57,7 +57,7 @@ const styles = StyleSheet.create({
   },
   skillLine: {
     fontSize: 9.5,
-    lineHeight: 1.5,
+    lineHeight: 1.38,
     marginBottom: 2,
   },
   skillCategory: {
@@ -94,12 +94,12 @@ const styles = StyleSheet.create({
   bulletText: {
     flex: 1,
     fontSize: 9.5,
-    lineHeight: 1.4,
+    lineHeight: 1.34,
     textAlign: 'left',
   },
   simpleLine: {
     fontSize: 9.5,
-    lineHeight: 1.5,
+    lineHeight: 1.38,
     marginBottom: 2,
   },
   toolsLine: {
@@ -198,14 +198,14 @@ export const ATSDocument: React.FC<ATSDocumentProps> = ({ data, language }) => {
                 </Text>
               ) : null}
               {role.description.slice(0, 1).map((item, index) => (
-                <View key={index} style={styles.bulletRow}>
+                <View key={index} style={styles.bulletRow} wrap={false}>
                   <Text style={styles.bulletMark}>•</Text>
                   <Text style={styles.bulletText}>{item}</Text>
                 </View>
               ))}
             </View>
             {role.description.slice(1).map((item, index) => (
-              <View key={index} style={styles.bulletRow}>
+              <View key={index} style={styles.bulletRow} wrap={false}>
                 <Text style={styles.bulletMark}>•</Text>
                 <Text style={styles.bulletText}>{item}</Text>
               </View>
@@ -227,7 +227,8 @@ export const ATSDocument: React.FC<ATSDocumentProps> = ({ data, language }) => {
           {data.personalProjects.items.map((project) => (
             <View key={project.title} style={styles.roleBlock}>
               <Text style={styles.simpleLine}>
-                <Text style={styles.bold}>{project.title}</Text> — {project.description}
+                <Text style={styles.bold}>{project.title}</Text>
+                {project.url ? ` (${project.url})` : ''} — {project.description}
               </Text>
             </View>
           ))}

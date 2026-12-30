@@ -87,15 +87,15 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   section: {
-    marginBottom: 14,
+    marginBottom: 12,
   },
   paragraph: {
     fontSize: 9,
-    lineHeight: 1.5,
+    lineHeight: 1.36,
     textAlign: 'left',
   },
   roleBlock: {
-    marginBottom: 8,
+    marginBottom: 7,
   },
   roleHeader: {
     flexDirection: 'row',
@@ -137,13 +137,19 @@ const styles = StyleSheet.create({
   bulletText: {
     flex: 1,
     fontSize: 9,
-    lineHeight: 1.45,
+    lineHeight: 1.36,
     textAlign: 'left',
   },
   projectTitle: {
     fontSize: 10,
     fontFamily: 'Helvetica-Bold',
     color: colors.ink,
+  },
+  projectLink: {
+    fontSize: 8,
+    color: colors.accent,
+    marginLeft: 10,
+    textDecoration: 'none',
   },
   projectStack: {
     fontSize: 8,
@@ -265,7 +271,7 @@ export const CVDocument: React.FC<CVDocumentProps> = ({ data, language }) => {
                     ) : null}
                   </View>
                   {role.description.map((item, index) => (
-                    <View key={index} style={styles.bulletRow}>
+                    <View key={index} style={styles.bulletRow} wrap={false}>
                       <Text style={styles.bulletMark}>—</Text>
                       <Text style={styles.bulletText}>{item}</Text>
                     </View>
@@ -278,7 +284,14 @@ export const CVDocument: React.FC<CVDocumentProps> = ({ data, language }) => {
               <SectionTitle>{labels.openSource}</SectionTitle>
               {data.personalProjects.items.map((project) => (
                 <View key={project.title} style={styles.roleBlock} wrap={false} minPresenceAhead={40}>
-                  <Text style={styles.projectTitle}>{project.title}</Text>
+                  <View style={styles.roleHeader}>
+                    <Text style={styles.projectTitle}>{project.title}</Text>
+                    {project.url ? (
+                      <Link src={`https://${project.url}`} style={styles.projectLink}>
+                        {project.url}
+                      </Link>
+                    ) : null}
+                  </View>
                   <Text style={styles.projectStack}>{project.stack.join(' · ')}</Text>
                   <Text style={styles.paragraph}>{project.description}</Text>
                 </View>
